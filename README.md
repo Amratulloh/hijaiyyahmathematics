@@ -1,8 +1,35 @@
-# Hijaiyyah Mathematics
+<div align="center">
+
+<img src=".github/assets/hero.svg" width="100%" alt="HOM, Hijaiyyah Operating Machine: 28 Hijaiyyah letters on a glowing board">
+
+<br>
+
+<img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=062014" alt="Python 3.11+">
+<img src="https://img.shields.io/badge/GUI-Tk_desktop-3ee08a?style=for-the-badge&labelColor=062014" alt="Tk desktop">
+<img src="https://img.shields.io/badge/RTL-Verilog-3ee08a?style=for-the-badge&labelColor=062014" alt="Verilog RTL">
+<img src="https://img.shields.io/badge/proofs-Lean_3_·_Z3_·_Yosys-3ee08a?style=for-the-badge&labelColor=062014" alt="Lean 3, Z3, Yosys">
+<br>
+<img src="https://img.shields.io/badge/verification-partial-e4b23a?style=for-the-badge&labelColor=062014" alt="Verification: partial">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-e4b23a?style=for-the-badge&labelColor=062014" alt="License: proprietary"></a>
+<a href="https://www.hijaiyyahmathematic.tech"><img src="https://img.shields.io/badge/website-hijaiyyahmathematic.tech-3ee08a?style=for-the-badge&labelColor=062014" alt="Website: hijaiyyahmathematic.tech"></a>
+
+**[Run locally](#run-locally) · [Modules](#whats-inside) · [Architecture](#architecture) · [Verification](#verification-status) · [Repository layout](#repository-layout) · [Credits](#credits)**
+
+</div>
+
+<img src=".github/assets/divider.svg" width="100%" alt="">
 
 **HOM · Hijaiyyah Operating Machine** is an English desktop application for exploring the 28 canonical letters, their 18-component vectors and the LISAN programming language.
 
 ![Interactive Exomatrix view with 28 Hijaiyyah letters](docs/exomatrix.png)
+
+<div align="center">
+
+| 28 | 18 | 17 | 11 | 16 |
+| :---: | :---: | :---: | :---: | :---: |
+| canonical letters | components per vector | modules with a 3D guide | opcodes checked before and after Gowin mapping | local release checks |
+
+</div>
 
 ## Run locally
 
@@ -17,15 +44,90 @@ On Windows, open [Launch-HOM.cmd](hom-gui-en/Launch-HOM.cmd) for the workbench, 
 
 See the [complete operating instructions](hom-gui-en/README.md) for examples, optional RTL simulation and tests. This repository contains the desktop edition and its runtime data.
 
-## LISAN compiler and FPGA verification
+## What's inside
+
+| Group | Modules |
+| --- | --- |
+| **Workspace** | Overview · Mathematical Audit · Letter Explorer · Master Table · Geometry Lab · Five Fields · String Integral · Formal Theorems |
+| **Programming** | LISAN IDE · HC IDE · HISA Machine · Bytecode Explorer · .hcell / HPG1 |
+| **System** | CSGI Skeleton · HISAB Protocol · Release & Diagnostics · Dataset Export |
+
+Each module has a **Workbench** and a **3D Guide** (F1). **Tour all 17** walks through every example in sidebar order. **Ctrl+K** finds any module.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A["HM-28 Master Table<br/>28 letters × 18 components"] --> B["LISAN / HC source<br/>.hij programs"]
+  B --> C["Compiler<br/>HISA instructions"]
+  C --> D["HPG1 container"]
+  D --> E["HVM<br/>virtual machine"]
+  D --> F["HCPU RTL<br/>Verilog, 5-stage pipeline"]
+  F --> G["Gowin FPGA flow"]
+  B --> H["Evaluator"]
+  H -. "same output?" .-> E
+  E -. "same output?" .-> F
+```
+
+**Run · HVM** compares the evaluator with the virtual machine and checks HPG1 outputs. **Run · RTL** adds a third result from Verilog simulation in Icarus. A disagreement shows **MISMATCH**.
+
+## Verification status
 
 [Proofs, assumptions and reproduction steps](formal/README.md) · [Recorded checks](formal/evidence.json)
 
 The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The arithmetic model uses 32-bit words. Hardware checks cover 11 opcodes in a decode/execute fixture before and after Gowin mapping. Full compiler and physical FPGA equivalence remain open.
 
+| Layer | Evidence | Status |
+| --- | --- | :---: |
+| Abstract interpreter | Lean 3 theorem for well-formed two-counter programs | ![proved](https://img.shields.io/badge/-proved-3ee08a?style=flat-square) |
+| Numeric boundary | Lean 3: natural addition equals unsigned hardware addition exactly below 2³² | ![proved](https://img.shields.io/badge/-proved-3ee08a?style=flat-square) |
+| Arithmetic compiler model | Lean 3: expression trees of constants, addition and subtraction, with a PRINT trace | ![proved](https://img.shields.io/badge/-proved-3ee08a?style=flat-square) |
+| Literal emitter | Z3 over all 32-bit inputs on seven emitter paths | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
+| Individual compilations | Independent parser, evaluator, HVM and optional RTL comparisons | ![per program](https://img.shields.io/badge/-per_program-e4b23a?style=flat-square) |
+| RTL and synthesis | Two SAT obligations for 11 opcodes on a constrained two-stage datapath | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
+| Full compiler, routed design, bitstream, board | Not yet proved | ![open](https://img.shields.io/badge/-open-8a99a6?style=flat-square) |
+
+<details>
+<summary><b>What the Lean proofs do and do not cover</b></summary>
+
+<br>
+
+The Lean theorems cover the abstract models named above. They are not an extraction of the Python implementation, the compiler or the FPGA design. A successful program run covers only its chosen input. The remaining obligations are listed at the end of the [verification guide](formal/README.md).
+
+</details>
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [`hom-gui-en/`](hom-gui-en) | The HOM English desktop, launchers and tests |
+| [`src/hijaiyyah/`](src/hijaiyyah) | Core library: algebra, language, compiler, assembler, HISA, VM, integrity |
+| [`data/`](data) | HM-28 dataset (JSON, CSV, manifest) and canonical glyph images |
+| [`bahasa-hijaiyyah/`](bahasa-hijaiyyah) | LISAN examples, standard library and selected evidence |
+| [`rtl/`](rtl) | HCPU Verilog sources and Gowin FPGA top level |
+| [`formal/`](formal) | Lean 3 proofs, Z3 and Yosys checks, recorded evidence |
+| [`release/HL-18E-v1.0/`](release/HL-18E-v1.0) | Master Table release: manifest, certificate, seal and Ed25519 signature |
+| [`docs/`](docs) | Images |
+
 ## Credits
 
-- Author and designer — Maulana Amratulloh
-- Laboratory — Hijaiyyah Mathematical Computing Laboratory (HMCL)
-- Legal entity — Amratulloh International Academy Foundation
-- [Proprietary Software License](LICENSE) — All Rights Reserved
+| Role | Details |
+| --- | --- |
+| Author and designer | Maulana Amratulloh |
+| Laboratory | Hijaiyyah Mathematical Computing Laboratory (HMCL) |
+| Legal entity | [Amratulloh International Academy Foundation](https://akademihijaiyyahindonesia.com) |
+| License | [Proprietary Software License](LICENSE) · All Rights Reserved |
+| Website | [hijaiyyahmathematic.tech](https://www.hijaiyyahmathematic.tech) |
+| Contact | [admin@akademihijaiyyahindonesia.com](mailto:admin@akademihijaiyyahindonesia.com) · [amratullohinternationalacademy@gmail.com](mailto:amratullohinternationalacademy@gmail.com) |
+
+<img src=".github/assets/divider.svg" width="100%" alt="">
+
+<div align="center">
+<img src=".github/assets/foundation-seal.png" width="110" alt="Amratulloh International Academy Foundation seal">
+&nbsp;&nbsp;
+<img src=".github/assets/hmcl-stacked.png" width="110" alt="HMCL logo">
+&nbsp;&nbsp;
+<img src=".github/assets/hom-mark.png" width="90" alt="HOM mark">
+<br><br>
+<sub>© 2026 Hijaiyyah Mathematical Computing Laboratory (HMCL) · Amratulloh International Academy Foundation</sub>
+</div>
