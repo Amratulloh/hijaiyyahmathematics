@@ -639,6 +639,12 @@ class LisanTabEN:
             command=lambda: self._run_program(mode="abstract", with_rtl=False),
         )
         self._btn_abs.pack(side=tk.LEFT, padx=(0, 12))
+        self._proof_panel = None
+        self._equivalence = ttk.Button(
+            row2, text="Compiler & FPGA", command=self._open_equivalence
+        )
+        self._equivalence.pack(side=tk.RIGHT, padx=3)
+
 
         for txt, cmd in [
             ("Compact", lambda: self._format_editor(compact=True)),
@@ -1270,6 +1276,14 @@ class LisanTabEN:
         OutputWriter(txt).set_text(FULL_GUIDE_EN)
 
     # ── Editor & Helper Actions ──────────────────────────────────
+
+    def _open_equivalence(self):
+        from .proof_panel import ProofPanel
+
+        if self._proof_panel is None or not self._proof_panel.win.winfo_exists():
+            self._proof_panel = ProofPanel(self._root, self._get_source)
+        self._proof_panel.win.deiconify()
+        self._proof_panel.win.lift()
 
     def _proof(self):
         path = Path(__file__).resolve().parents[2] / "bahasa-hijaiyyah/hasil/formal/Simulation.lean"

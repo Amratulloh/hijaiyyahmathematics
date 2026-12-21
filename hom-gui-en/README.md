@@ -80,6 +80,12 @@ Choose one of 17 examples or open a UTF-8 \`.hij\` file. Save preserves outer bl
 - **Abstract** runs the evaluator with unbounded integer semantics subject to resource limits. In Minsky experiments, counters must be nonnegative. A single base-28 literal accepts up to 28 digits. Hardware mode uses unsigned arithmetic modulo 2³².
 - The [Lean source](../bahasa-hijaiyyah/hasil/formal/Simulation.lean) describes a two-counter simulation theorem for the abstract model. A successful execution only covers its chosen input. Establishing full correspondence with the Python implementation, compiler and physical FPGA requires separate work.
 
+## Compiler and FPGA checks
+
+Open **LISAN IDE → Compiler & FPGA**. Use **Check demo** for two wrapping arithmetic examples or **Check editor** for the current source. Enable RTL simulation to include Icarus. **Run proof suite** replays the scoped checks with external tools. The archived result is separate from the current run.
+
+See the [verification guide](../formal/README.md) for supported syntax, prerequisites and remaining obligations. The panel reports partial coverage even when all checks pass.
+
 ## Check and export
 
 In **Release & Diagnostics**, choose **Run checks**. **Export report** saves the most recent check snapshot, including failures, even after viewing another page. Before the first run the status is **NOT CHECKED**. A failed check gives **INCOMPLETE**. All 16 local comparisons (including RFC 8032 Ed25519 verification of the `MA-SIG` author seal) must pass for **CHECKS PASSED**.

@@ -1,0 +1,72 @@
+{
+  "scope": "PARTIAL / arithmetic PRINT and constrained HCPU stages",
+  "lean": "Lean (version 3.51.1, commit cce7990ea86a, Release)",
+  "z3": "Z3 version 4.15.5 - 64 bit",
+  "yosys": "Yosys 0.72+34 (git sha1 f91aacab1, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "bahasa-hijaiyyah/hasil/formal/Simulation.lean": [
+    "propext",
+    "quot.sound"
+  ],
+  "formal/Boundary.lean": [
+    "no axioms",
+    "propext"
+  ],
+  "formal/Arithmetic.lean": [
+    "no axioms",
+    "propext"
+  ],
+  "literal": "UNSAT • 7 emitter paths • all 32-bit R1 literals • 12,288 assembler encodings",
+  "sat": [
+    "66812 variables and 193049 clauses",
+    "351020 variables and 932369 clauses"
+  ],
+  "mapped_sha256": "ccf56128271ac8a0a78e276c0e495af6562e0270fbce87b87a9b0fe0340902b8",
+  "wrong_add": "refuted",
+  "demo": {
+    "words": 44,
+    "prints": [
+      0,
+      4294967294
+    ],
+    "hpg1": "95bf9f7cd957e5e07a49bf4a1b71faaafee9960c3fa283ec67f643c9706be59e",
+    "rtl": true
+  },
+  "inputs": {
+    "formal/Arithmetic.lean": "b9199cbd20bd38284ad74807ce14a73b0ed23a59653193a7193b90630ce64b0d",
+    "formal/Boundary.lean": "5a3624624648698657028ab8241428292b1ebd617bde801cd6a029531ac5e7ef",
+    "formal/check.v": "10fbc2aab36388f58d737910b2c3cfbe7cf9661416e77dbbf2aae2c0607d5c34",
+    "formal/slice.v": "24e3d11918f6db1c629437cad654237a0a6585dfed0a15e0d8d8e1e02af527cc",
+    "formal/prove.ys": "aae88bd385d0a49eb986ab40693d6e7ab200016d1a906f2f87b8745f93aa92a2",
+    "formal/literals.py": "bc4c0577e07314b782791fdf80cf55200954d13fb371e3bf46f2c27389eae27f",
+    "formal/verify.py": "9c445fd55c8457d2b73637835edefa6d7d497f7adf8687e2041789d13d3496d0",
+    "bahasa-hijaiyyah/hasil/formal/Simulation.lean": "3caab0bf7eed4d1a6cd08a4b32a7c8ed868f40ce7c271a36d45e04ce3671c74f",
+    "hom-gui-en/hom_en/refinement.py": "bc59a1cdfba6e75740bacc620c55dac207622b9475c1ab5cf1ec93031a42c955",
+    "src/hijaiyyah/lisan/__init__.py": "00fba72c886a92e6de8e3e080f3dd6c2b7bb2a173451628a737cbf5c2aa8c77d",
+    "src/hijaiyyah/lisan/__main__.py": "bd1d98d5fda2ae748e25bdc9139b0962ad963cfb43f4ca4bfe436708ed95ca35",
+    "src/hijaiyyah/lisan/alphabet.py": "16e3c52a4ed221e821b6e017fd41ec27667d6878818dd5ecbfa039b57523469b",
+    "src/hijaiyyah/lisan/ast_nodes.py": "d6dc146e3ff6e95591eb633eff166601eb2aca67570d30ade7baf13e8f173dbe",
+    "src/hijaiyyah/lisan/cell_ir_lower.py": "a1e475e57b1db8895acc66bb2ca29526341c33d751d24196986c761e11d5f9b4",
+    "src/hijaiyyah/lisan/cli.py": "e7eeb65bec46d516db24b37578ae45627dcba41916c662f103ca4e935552befb",
+    "src/hijaiyyah/lisan/compiler.py": "36f9e28a71f1df79d8da1335852864edfa6d5581d6c1a9c1371d6fe297116d21",
+    "src/hijaiyyah/lisan/evaluator.py": "5bdf60c542b2c76a4dae6adc9d88acbb02a5ff693a273515d127b48248d6ac8f",
+    "src/hijaiyyah/lisan/lexer.py": "c20df59b8d96cf3b5ffd73e448ad35626e974a00297686c0675953d6e807d323",
+    "src/hijaiyyah/lisan/parser.py": "89182b5b2fbdee1dfe0df00d140e119739b1606337a1263b39de342440903a17",
+    "src/hijaiyyah/lisan/pipeline.py": "e3a63f2b2f22f1b3099aa812428b405b2b4da3687a673b86cad4bb9e2c6b62d7",
+    "src/hijaiyyah/lisan/semantic.py": "59cba1e140ea56b73384650eca532d6228e29a0fbe2a585fe47c08fddab6cdf4",
+    "src/hijaiyyah/lisan/web_api.py": "bc03843455ee7ebd090ea8842e5c4d41ddef5e5c208c2d85ed46365514205410",
+    "src/hijaiyyah/hisa/__init__.py": "d1facefc878d266377d7199db7adf53fede6ff7502df6e5d2cf28ec14451f914",
+    "src/hijaiyyah/hisa/assembler.py": "ace47ab76cc7fe764c5bde27f136657c80391c809ec306b065c7875579489685",
+    "src/hijaiyyah/hisa/compiler.py": "8bd6665230cd15306b7f76d0fd83dfcf9e66d3104ebe30864561f53136e3d959",
+    "src/hijaiyyah/hisa/hbc_format.py": "4f61480a09b5dc4a64871fac806b1576fdb936f41ebbfeb50a1accad4927f4af",
+    "src/hijaiyyah/hisa/hcheck.py": "4260ad5e7693761c79710fdd680ab039b5cbc8da0946eb88abb592ed33b59b1e",
+    "src/hijaiyyah/hisa/machine.py": "23ae5ee339ea8e284c71b982e9d8ed0a74d708a66bb4e6dfe652b0094c94cd66",
+    "src/hijaiyyah/hisa/opcodes.py": "fe14b082cb193cb5903f72bc209ddbd91556dff0199bbd275b1a760146e915dc",
+    "src/hijaiyyah/hisa/parity_programs.py": "90945cc962f56d9368884a2105dede3f56b4b124a215e2fed533ede5eca6ca50",
+    "src/hijaiyyah/hisa/registers.py": "9bed88e78f97f35b0ede05e4fa23edf1d05bb966621ea3d8d05ae37aa4ecfc6f",
+    "rtl/scripts/build_container.py": "e48b048780e3e612026eb5a0c16b47a1156359f8d76c80acdd8c297ca03808c9",
+    "rtl/hcpu_decode.v": "10a30632b4e4b73319ddcada30a9131ecb6ab60d7796d291ef77afe581c67dac",
+    "rtl/hcpu_execute.v": "7d07cf6e8d43fe28e25036ee70816ab06ca274bd226d31dcb9ea69802fc7bb19",
+    "rtl/hcpu_mul.v": "de86e5c730e966ea702e60ec4aed2295781e3d3b04872ba6c457359887e010c2",
+    "rtl/hcpu_pkg.vh": "7422d98c4e014073f3c950177cc398846766099af6f6b4ceae1a04734602b2fc"
+  }
+}

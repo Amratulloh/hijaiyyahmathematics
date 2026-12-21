@@ -17,6 +17,12 @@ On Windows, open [Launch-HOM.cmd](hom-gui-en/Launch-HOM.cmd) for the workbench, 
 
 See the [complete operating instructions](hom-gui-en/README.md) for examples, optional RTL simulation and tests. This repository contains the desktop edition and its runtime data.
 
+## LISAN compiler and FPGA verification
+
+[Proofs, assumptions and reproduction steps](formal/README.md) · [Recorded checks](formal/evidence.json)
+
+The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The arithmetic model uses 32-bit words. Hardware checks cover 11 opcodes in a decode/execute fixture before and after Gowin mapping. Full compiler and physical FPGA equivalence remain open.
+
 ## Credits
 
 - Author and designer — Maulana Amratulloh

@@ -1,0 +1,17 @@
+read_verilog -Irtl rtl/hcpu_mul.v rtl/hcpu_decode.v rtl/hcpu_execute.v formal/slice.v
+hierarchy -top slice
+proc; flatten; opt -full; memory_map; opt -full
+design -save orig
+read_verilog formal/check.v
+prep -top check -flatten
+memory_map; opt; async2sync; opt_clean
+sat -verify -seq 3 -prove-skip 2 -prove bad 0 -show-inputs -show-outputs -timeout 90
+design -load orig
+synth_gowin -top slice -family gw2a -noalu -nowidelut -noiopads -nodsp
+write_verilog -noattr @NETLIST@
+design -reset
+read_verilog +/gowin/cells_sim.v
+read_verilog @NETLIST@ formal/check.v
+prep -top check -flatten
+memory_map; opt; async2sync; opt_clean
+sat -verify -seq 3 -prove-skip 2 -prove bad 0 -show-inputs -show-outputs -timeout 90

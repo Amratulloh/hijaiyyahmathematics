@@ -334,3 +334,31 @@ def test_assembly_demos():
         assert m.dump_state()["halted"] and m.dump_state()["exit_code"] == 0
         if name == "All 28 Guard Check":
             assert sum("PASS" in e.description for e in trace) == 28
+
+
+def test_compiler_panel(desktop):
+    from hom_en.refinement import DEMO
+
+    desktop.select_view("lisan_ide")
+    tab = desktop._lisan_tab
+    before = tab._get_source()
+    tab._equivalence.invoke()
+    panel = tab._proof_panel
+    panel.win.attributes("-alpha", 0)
+    try:
+        panel.demo()
+        wait(desktop._root, lambda: not panel.busy)
+        assert "TRANSLATION CHECK PASSED" in panel.status.cget("text")
+        assert "[0, 4294967294]" in panel.text.get("1.0", "end")
+        assert before == tab._get_source()
+        tab._set_source(DEMO)
+        panel.editor()
+        wait(desktop._root, lambda: not panel.busy)
+        assert "TRANSLATION CHECK PASSED" in panel.status.cget("text")
+        tab._set_source("ابت")
+        panel.editor()
+        wait(desktop._root, lambda: not panel.busy)
+        assert "OUTSIDE SCOPE" in panel.status.cget("text")
+    finally:
+        tab._set_source(before)
+        panel.win.destroy()
