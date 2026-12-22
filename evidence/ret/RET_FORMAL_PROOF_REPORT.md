@@ -41,7 +41,22 @@ Running the **exact same** `formal/ret/hcpu_ret_top_props.vh` against the archiv
 
 This confirms the formal properties are non-vacuous and genuinely detect the exact pre-fix defect.
 
-## 5. Explicit Boundaries (What Is NOT Claimed)
+## 5. Audit Resolution — Early `hcpu_ret_formal.sv` Step-2 Failure vs. Instrumented `hcpu_ret_top_props.vh`
+
+During formal harness development, an initial wrapper (`hcpu_ret_formal.sv`, run in `sby_full_top.log`) recorded **three assertion failures at step 2** (`hcpu_ret_formal.sv:123`, `:124`, `:136`). Root-cause inspection of that log proved the failure was a **formal harness wiring bug, not an RTL bug**:
+
+| Dimension | Obsolete Prototype (`hcpu_ret_formal.sv`, removed) | Validated Proof Harness (`hcpu_ret_top_props.vh` + `hcpu_ret_inductive.sv`) |
+|---|---|---|
+| Signal observation method | 20 cross-module hierarchical dotted refs (`dut.u_execute.ra_sp`, `dut.branch_taken_w`, etc.) | Explicit `` `ifdef FORMAL `` output ports (`f_ra_sp`, `f_ra_top`, `f_ra_underflow`, `f_ra_overflow`) wired by `run_formal.py` + assertions included natively inside `hcpu_top` |
+| Yosys `-formal` warnings | **20× `implicitly declared` + 20× `Wire ... has no driver`** (all observed wires disconnected & unconstrained!) | **0 `implicitly declared` warnings, 0 `has no driver` warnings** |
+| Behavior at step 2 | Z3 set arbitrary conflicting values on floating wires → 3 false-negative asserts (`:123`, `:124`, `:136`) and vacuous cover hits at step 2 | Real pipeline transitions checked: `sby_bmc` **PASS** (12 steps), `sby_inductive` **PASS** (unbounded k-induction), `sby_cover` **PASS** (real pipeline steps `5, 5, 5, 8, 9`), `sby_neg_control` catches real bug on pre-fix RTL at **step 6** (`hcpu_ret_top_props.vh:109`) |
+
+**Remediation & Prevention Gate:**
+1. Removed the broken `hcpu_ret_formal.sv`, its stale `.sby` configs, and the stale `sby_full_top*` / `pytest_regression_win.log` artifacts from `formal/ret/` and `evidence/ret/after/`.
+2. Eliminated all remaining hierarchical dotted references from `formal/ret/hcpu_ret_inductive.sv`.
+3. Fixed `tests/test_ret/build_evidence_bundle.py` to bundle the actual passing `sby_bmc` / `sby_cover` / `sby_inductive` logs and cover VCDs (`trace0..4.vcd`) AND added a hard automated **Evidence Validation Gate** in both `formal/ret/run_formal.py` and `build_evidence_bundle.py` that aborts immediately if any SBY log contains `has no driver`, `implicitly declared`, or an unexpected status.
+
+## 6. Explicit Boundaries (What Is NOT Claimed)
 
 - Bounded Model Checking (`depth 12`) on full `hcpu_top` is bounded, not an unbounded whole-chip proof; unbounded proof is established for the `hcpu_decode + hcpu_execute + hcpu_controller` return-stack/squash core via k-induction (`ret_inductive_prove.sby`) and for the abstract architectural/pipeline semantics via Lean 3.51.1 (`RetSemantics.lean`).
 - These proofs cover `CALL`/`RET`/`HALT`/`HC-01`/`HC-04`/`HC-05` control-flow and fault-squash properties; they do not constitute a formal verification of unrelated subsystems (SDIO, HDMI, full LISAN compiler, or third-party PnR toolchain).

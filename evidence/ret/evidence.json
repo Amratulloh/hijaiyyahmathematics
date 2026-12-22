@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-22T19:32:37.380794+00:00",
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-22T19:56:04.100201+00:00",
   "scope": "HCPU RET (0x2F) underflow (HC-05) and sibling Execute faults CALL overflow (HC-04) and invalid HLOAD (HC-01)",
   "claim_boundary": "Verification claims apply strictly to RET/CALL/HALT semantics and properties P1-P10; this does not claim universal formal verification of the entire HCPU, compiler, or FPGA.",
+  "evidence_gate_passed": true,
   "git_head": "4d39c29f84da9229f1236d560e14c54bb7390776",
   "toolchain": {
     "platform": "Windows-10-10.0.19045-SP0",
@@ -78,26 +79,41 @@
     },
     "sby_k_induction": {
       "config": "formal/ret/ret_inductive_prove.sby",
+      "log": "evidence/ret/after/sby_inductive/logfile.txt",
       "mode": "prove",
+      "undriven_wire_warnings": 0,
       "status": "PASS"
     },
     "sby_full_top_bmc": {
       "config": "formal/ret/ret_top_bmc.sby",
+      "log": "evidence/ret/after/sby_bmc/logfile.txt",
       "mode": "bmc",
       "depth": 12,
+      "undriven_wire_warnings": 0,
       "status": "PASS"
     },
     "sby_full_top_cover": {
       "config": "formal/ret/ret_top_cover.sby",
+      "log": "evidence/ret/after/sby_cover/logfile.txt",
       "witnesses_reached": 5,
       "total_covers": 5,
+      "steps": [
+        5,
+        5,
+        5,
+        8,
+        9
+      ],
+      "undriven_wire_warnings": 0,
       "status": "PASS"
     },
     "sby_negative_control": {
       "config": "formal/ret/ret_top_neg_control.sby",
+      "log": "evidence/ret/before/sby_neg_control/logfile.txt",
       "target": "unmodified pre-fix RTL (evidence/ret/before/rtl_before)",
       "expected": "FAIL",
       "actual": "FAIL caught at step 6 (hcpu_ret_top_props.vh:109)",
+      "undriven_wire_warnings": 0,
       "status": "PASS"
     }
   },
