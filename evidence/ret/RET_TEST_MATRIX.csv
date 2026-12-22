@@ -1,0 +1,33 @@
+case_id,category,title,expected_fault,expected_uart,before_status,before_rtl_uart,before_rtl_ra_sp,before_diff_summary,after_status,after_rtl_uart,after_rtl_ra_sp,after_rtl_cycles,interp_match,hvm_match,rtl_match,verilator_status
+RET-001,Underflow,RET with empty return stack,HC-05,,PASS,,0,,PASS,,0,5,True,True,True,PASS
+RET-002,Underflow+UART,Empty RET followed by PRINT 5 (primary bug reproducer),HC-05,,FAIL,5\n,0,rtl.uart_hex: expected='' actual='350a',PASS,,0,6,True,True,True,PASS
+RET-003,Underflow+GPR,"Empty RET followed by register write (MOVI R1, 7)",HC-05,,FAIL,,0,"rtl.gpr: expected=[0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,0,6,True,True,True,PASS
+RET-004,Underflow+RAM,Empty RET followed by STORE to RAM[0x100],HC-05,,FAIL,,0,rtl.ram_nz: expected={} actual={'256': 42},PASS,,0,7,True,True,True,PASS
+RET-005,Underflow+LOAD,Empty RET followed by LOAD from RAM[0x100],HC-05,,FAIL,,0,"rtl.gpr: expected=[0, 11, 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 77, 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,0,9,True,True,True,NOT_IN_18_SUBSET
+RET-006,Underflow+ALU,Empty RET followed by ALU ADD and CMP,HC-05,,FAIL,,0,"rtl.gpr: expected=[0, 10, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 30, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,0,8,True,True,True,NOT_IN_18_SUBSET
+RET-007,Underflow+CALL,Empty RET followed by CALL (must not push RA or branch),HC-05,,FAIL,,1,rtl.ra_sp: expected=0 actual=1; rtl.ra_stack: expected=[] actual=[3],PASS,,0,6,True,True,True,PASS
+RET-008,Underflow+JMP,Empty RET followed by JMP (must not jump to target),HC-05,,PASS,,0,,PASS,,0,6,True,True,True,NOT_IN_18_SUBSET
+RET-009,Underflow+HALT,Empty RET followed immediately by HALT,HC-05,,PASS,,0,,PASS,,0,6,True,True,True,NOT_IN_18_SUBSET
+RET-010,Underflow+MultiUART,Empty RET followed by multiple PRINT instructions,HC-05,,FAIL,5\n,0,rtl.uart_hex: expected='' actual='350a',PASS,,0,8,True,True,True,NOT_IN_18_SUBSET
+RET-011,Underflow+Sentinel,PRINT 1234 then empty RET then PRINT 5 (sentinel),HC-05,1234\n,FAIL,1234\n5\n,0,rtl.uart_hex: expected='313233340a' actual='313233340a350a',PASS,1234\n,0,460,True,True,True,PASS
+RET-012,Valid,Valid CALL followed by RET,NONE,15\n,PASS,15\n,0,,PASS,15\n,0,264,True,True,True,PASS
+RET-013,Valid+Nested,Nested CALL and RET (LIFO order),NONE,1113\n,PASS,1113\n,0,,PASS,1113\n,0,488,True,True,True,PASS
+RET-014,Valid+Recursion,Valid recursion (sum 1..10 = 55),NONE,55\n,PASS,55\n,0,,PASS,55\n,0,389,True,True,True,PASS
+RET-015,Valid+ThenUnderflow,Repeated RET until return stack empties then extra RET underflows,HC-05,3\n,FAIL,3\n9\n,0,rtl.uart_hex: expected='330a' actual='330a390a',PASS,3\n,0,163,True,True,True,PASS
+RET-016,MaxDepth,CALL up to exact maximum RA_DEPTH=32 then unwind cleanly,NONE,32\n,PASS,32\n,0,,PASS,32\n,0,543,True,True,True,PASS
+RET-017,Overflow,CALL exceeding RA_DEPTH=32 (HC-04 overflow) followed by PRINT,HC-04,,FAIL,,32,"rtl.gpr: expected=[0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 32, 0, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,32,166,True,True,True,PASS
+RET-018,Stall+Underflow,Empty RET immediately after load-use hazard stall,HC-05,,FAIL,26\n,0,rtl.uart_hex: expected='' actual='32360a',PASS,,0,11,True,True,True,NOT_IN_18_SUBSET
+RET-019,UARTBusy+Underflow,Empty RET while UART TX is busy from preceding PRINT,HC-05,123\n,FAIL,123\n456\n,0,rtl.uart_hex: expected='3132330a' actual='3132330a3435360a',PASS,123\n,0,358,True,True,True,PASS
+RET-020,OlderCommit+GPR,Empty RET immediately after older register writes (older must commit),HC-05,,FAIL,,0,"rtl.gpr: expected=[0, 11, 22, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 11, 22, 999, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,0,8,True,True,True,NOT_IN_18_SUBSET
+RET-021,OlderCommit+RAM,Empty RET immediately after older STORE (older RAM write must commit),HC-05,,FAIL,,0,"rtl.gpr: expected=[0, 777, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 777, 888, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,0,8,True,True,True,NOT_IN_18_SUBSET
+RET-022,Reset+Underflow,Empty RET as very first instruction after reset (PC=0),HC-05,,FAIL,,0,"rtl.gpr: expected=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,0,5,True,True,True,NOT_IN_18_SUBSET
+RET-023,HighPC+Underflow,Empty RET at high program address (PC=0x200) via JMP,HC-05,,FAIL,5\n,0,rtl.uart_hex: expected='' actual='350a',PASS,,0,10,True,True,True,NOT_IN_18_SUBSET
+RET-024,Forwarding+Underflow,Empty RET with EX/MEM forwarding active on older & younger instructions,HC-05,,FAIL,,0,"rtl.gpr: expected=[0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] actual=[0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",PASS,,0,8,True,True,True,NOT_IN_18_SUBSET
+RET-025,Multicycle+Underflow,Empty RET immediately after multicycle/codex HNRM2 + HDOT ops,HC-05,,FAIL,9\n,0,rtl.uart_hex: expected='' actual='390a',PASS,,0,9,True,True,True,NOT_IN_18_SUBSET
+RET-026,HaltControl,HALT followed by PRINT 5 (regression control for halt_squash),NONE,,PASS,,0,,PASS,,0,6,True,True,True,PASS
+RET-027,DataStackIsolation,CALL and RET with active/unbalanced data stack (PUSH/POP isolation),NONE,100\n200\n,PASS,100\n200\n,0,,PASS,100\n200\n,0,782,True,True,True,PASS
+RET-028,Underflow+NativeLetter,Empty RET followed by native Hijaiyyah letter opcodes (ب س م),HC-05,,FAIL,,0,"rtl.hreg0_3: expected=[[2, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0",PASS,,0,7,True,True,True,NOT_IN_18_SUBSET
+RET-029,Underflow+Codex,Empty RET followed by Codex H-Reg mutation (HLOAD / CSET / HCADD),HC-05,,FAIL,,0,"rtl.hreg0_3: expected=[[2, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0",PASS,,0,7,True,True,True,NOT_IN_18_SUBSET
+RET-030,LISAN+Compiled,CALL and RET in compiled 100% 28-letter LISAN factorial program,NONE,1\n1\n120\n3628800\n,PASS,1\n1\n120\n3628800\n,0,,PASS,1\n1\n120\n3628800\n,0,2470,True,True,True,PASS
+RET-031,Audit+HC04,Audit bonus: CALL overflow (HC-04) followed by STORE & PRINT,HC-04,,FAIL,,32,rtl.ram_nz: expected={} actual={'256': 666},PASS,,32,135,True,True,True,PASS
+RET-032,Audit+HC01,Audit bonus: Invalid HLOAD index (HC-01) followed by PRINT & MOVI,HC-01,,FAIL,5\n,0,rtl.uart_hex: expected='' actual='350a',PASS,,0,6,True,True,True,PASS

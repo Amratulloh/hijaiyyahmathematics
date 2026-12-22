@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-22T19:32:37.380794+00:00",
+  "scope": "HCPU RET (0x2F) underflow (HC-05) and sibling Execute faults CALL overflow (HC-04) and invalid HLOAD (HC-01)",
+  "claim_boundary": "Verification claims apply strictly to RET/CALL/HALT semantics and properties P1-P10; this does not claim universal formal verification of the entire HCPU, compiler, or FPGA.",
+  "git_head": "4d39c29f84da9229f1236d560e14c54bb7390776",
+  "toolchain": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_win": "3.11.0rc2 (main, Sep 11 2022, 20:22:52) [MSC v.1933 64 bit (AMD64)]",
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1663-geace79c57-dirty)",
+    "verilator_wsl": "Verilator 5.055 devel",
+    "yosys": "Yosys 0.72+34 (git sha1 f91aacab1, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+    "sby": "SBY v0.71-7-gb21f778",
+    "smt_solvers": [
+      "Bitwuzla",
+      "Z3 version 4.15.5 - 64 bit"
+    ],
+    "lean": "Lean (version 3.51.1, commit cce7990ea86a, Release)",
+    "nextpnr_wsl": "nextpnr-himbaechel 0.11.1 (--router router2)",
+    "openFPGALoader": "openFPGALoader v1.2.0"
+  },
+  "modified_production_files": {
+    "rtl/hcpu_execute.v": {
+      "sha256": "6f6dc836b69c750728b66f9aca5ac0c5825de3319eb1afa8e7a6283acbb2e144",
+      "size": 29263
+    },
+    "rtl/hcpu_top.v": {
+      "sha256": "ebfaf3e8dd30366daa63277b68148318b39665caa13ac47cad0cab0b001fcad5",
+      "size": 39312
+    },
+    "src/hijaiyyah/hisa/machine.py": {
+      "sha256": "290ddc7d06f23656bb68b4b45d57c8c11f13cb16f6b90fc418f5122593a460a9",
+      "size": 60395
+    },
+    "src/hijaiyyah/hisa/opcodes.py": {
+      "sha256": "d4812a8ba71c30f905ce9aa13b48fd88454ed9d274968d13931438ee658df7ec",
+      "size": 19230
+    },
+    "bahasa-hijaiyyah/fpga/print32.py": {
+      "sha256": "4e3f364e4c337a26b593d70e73c3073ef677a736367ab33b105a1ff0f1d9ecfa",
+      "size": 7623
+    },
+    "tests/test_lisan/test_print32.py": {
+      "sha256": "054774d9c4cfb1b14e6692f53acbac26c57d8ed22acc7eeed56c3c9a8dad1d88",
+      "size": 6705
+    },
+    "hom-gui-en/hom_en/release_en.py": {
+      "sha256": "ee7a7ee01e16d999fc1dabf1378a3e86b8ff1a18eee077334d7f1cf3f09e3c78",
+      "size": 33242
+    }
+  },
+  "deterministic_suite": {
+    "before_fix": {
+      "passed": 10,
+      "failed": 22,
+      "total": 32
+    },
+    "after_fix": {
+      "passed": 32,
+      "failed": 0,
+      "total": 32
+    },
+    "verilator_subset": {
+      "passed": 18,
+      "failed": 0,
+      "total": 18
+    }
+  },
+  "formal_verification": {
+    "lean_3_51_1": {
+      "file": "formal/ret/RetSemantics.lean",
+      "theorems_passed": 10,
+      "sorry_count": 0,
+      "axioms": [
+        "propext"
+      ],
+      "exit_code": 0
+    },
+    "sby_k_induction": {
+      "config": "formal/ret/ret_inductive_prove.sby",
+      "mode": "prove",
+      "status": "PASS"
+    },
+    "sby_full_top_bmc": {
+      "config": "formal/ret/ret_top_bmc.sby",
+      "mode": "bmc",
+      "depth": 12,
+      "status": "PASS"
+    },
+    "sby_full_top_cover": {
+      "config": "formal/ret/ret_top_cover.sby",
+      "witnesses_reached": 5,
+      "total_covers": 5,
+      "status": "PASS"
+    },
+    "sby_negative_control": {
+      "config": "formal/ret/ret_top_neg_control.sby",
+      "target": "unmodified pre-fix RTL (evidence/ret/before/rtl_before)",
+      "expected": "FAIL",
+      "actual": "FAIL caught at step 6 (hcpu_ret_top_props.vh:109)",
+      "status": "PASS"
+    }
+  },
+  "differential_testing": {
+    "depth_sweep_0_to_33": {
+      "passed": 34,
+      "total": 34
+    },
+    "software_random": {
+      "seed": 2026122201,
+      "passed": 10000,
+      "total": 10000,
+      "fault_distribution": {
+        "NONE": 5641,
+        "HC-04": 1100,
+        "HC-05": 3259
+      }
+    },
+    "rtl_random": {
+      "seed": 2026122202,
+      "passed": 1000,
+      "total": 1000,
+      "fault_distribution": {
+        "HC-05": 348,
+        "NONE": 542,
+        "HC-04": 110
+      }
+    }
+  },
+  "fpga_physical": {
+    "before_fix": {
+      "bitstream_sha256": "087e3023631b3344051222e3eff9e8bbf3c25235b15c835c7c479210a5a5f053",
+      "port": "COM7",
+      "ret_002_uart": "5\n\nCYCLES=01046F60\r\n\n",
+      "ret_011_uart": "1234\n5\n\nCYCLES=028F0ABF\r\n\n",
+      "ret_026_uart": "\nCYCLES=004A683E\r\n\n"
+    },
+    "after_fix": {
+      "bitstream": "evidence/ret/after/fpga_build/loader_ret_fixed.fs",
+      "bitstream_sha256": "b1d257dc077f6f0c4360cd3ad22ceca038540a8395ede5492e1eddd7585c1cfd",
+      "port": "COM7",
+      "programming_mode": "volatile SRAM only (openFPGALoader -b tangnano20k -m)",
+      "total_runs": 73,
+      "total_pass": 73,
+      "all_pass": true
+    }
+  },
+  "regression": {
+    "rtl_make_all": {
+      "passed": 39,
+      "failed": 0,
+      "total": 39
+    },
+    "pytest_ret_hisa_subroutine": {
+      "passed": 769,
+      "skipped": 1,
+      "failed": 0
+    },
+    "pytest_lisan": {
+      "rc": 0,
+      "tail": [
+        "tests\\test_lisan\\test_uart_text.py .................                     [ 96%]",
+        "tests\\test_lisan\\test_web_api.py .....                                   [100%]",
+        "======================= 139 passed in 207.05s (0:03:27) ======================="
+      ]
+    },
+    "pytest_gui_hom": {
+      "rc": 0,
+      "tail": [
+        "........sss                                                              [ 61%]",
+        "hom-gui-en\\tests\\test_hom_en.py ...........................              [100%]",
+        "================== 68 passed, 3 skipped in 173.75s (0:02:53) =================="
+      ]
+    },
+    "pytest_author_sig": {
+      "rc": 0,
+      "tail": [
+        "collected 8 items",
+        "tests\\test_integrity\\test_author_sig.py ........                         [100%]",
+        "============================== 8 passed in 2.41s =============================="
+      ]
+    },
+    "pytest_subroutine": {
+      "rc": 0,
+      "tail": [
+        "collected 13 items",
+        "tests\\test_integrity\\test_subroutine.py .............                    [100%]",
+        "============================= 13 passed in 2.12s =============================="
+      ]
+    },
+    "pytest_nui_parity_downstream": {
+      "rc": 1,
+      "tail": [
+        "FAILED tests/test_ai/test_nui_parity.py::test_a_false_opcode_status_is_denied",
+        "FAILED tests/test_ai/test_nui_parity.py::test_the_owner_questions_are_answered_in_his_format",
+        "================== 5 failed, 20 passed in 586.23s (0:09:46) ==================="
+      ]
+    },
+    "lean_simulation_minsky_exit": 0,
+    "hm28_constants": {
+      "ba_sin_mim_norm2": 112,
+      "hm28_sum_theta": 89,
+      "hm28_sum_u": 52,
+      "hm28_sum_rho": 37,
+      "hm28_sum_norm2": 480,
+      "hm28_guards_pass": 28
+    }
+  },
+  "section_12_status": {
+    "A_root_cause_identified": "PASS",
+    "B_ret_functional_correctness": "PASS",
+    "C_return_stack_safety": "PASS",
+    "D_interpreter_and_hvm_consistency": "PASS",
+    "E_rtl_equivalence": "PASS",
+    "F_formal_proof": "PASS",
+    "G_fpga_physical_verification": "PASS",
+    "H_regression_testing": "PARTIAL (core RTL 39/39, HISA/RET 769, LISAN 139, GUI 68, Lean Minsky, HM-28 all PASS; downstream NUI/parity_model.json 5/25 FAIL pending post-RET NUI reconciliation)",
+    "I_reproducibility": "PASS"
+  }
+}

@@ -85,6 +85,7 @@ The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The
 | Literal emitter | Z3 over all 32-bit inputs on seven emitter paths | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
 | Individual compilations | Independent parser, evaluator, HVM and optional RTL comparisons | ![per program](https://img.shields.io/badge/-per_program-e4b23a?style=flat-square) |
 | RTL and synthesis | Two SAT obligations for 11 opcodes on a constrained two-stage datapath | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
+| `RET` (`0x2F`) / `CALL` (`0x2E`) fault squash | Lean 3 (`P1`–`P10`), SymbiYosys k-induction & BMC + negative control, `10,000` SW / `1,000` RTL differential, and `73/73` physical Tang Nano 20K runs ([`HCPU-RET-Verification-Evidence.zip`](evidence/ret/HCPU-RET-Verification-Evidence.zip)) | ![verified](https://img.shields.io/badge/-scoped_verified-3ee08a?style=flat-square) |
 | Full compiler, routed design, bitstream, board | Not yet proved | ![open](https://img.shields.io/badge/-open-8a99a6?style=flat-square) |
 
 <details>
@@ -106,6 +107,7 @@ The Lean theorems cover the abstract models named above. They are not an extract
 | [`bahasa-hijaiyyah/`](bahasa-hijaiyyah) | LISAN examples, standard library and selected evidence |
 | [`rtl/`](rtl) | HCPU Verilog sources and Gowin FPGA top level |
 | [`formal/`](formal) | Lean 3 proofs, Z3 and Yosys checks, recorded evidence |
+| [`evidence/ret/`](evidence/ret) | HCPU `RET` (`0x2F`) verification reports, checksums, and [`HCPU-RET-Verification-Evidence.zip`](evidence/ret/HCPU-RET-Verification-Evidence.zip) |
 | [`release/HL-18E-v1.0/`](release/HL-18E-v1.0) | Master Table release: manifest, certificate, seal and Ed25519 signature |
 | [`docs/`](docs) | Images |
 
