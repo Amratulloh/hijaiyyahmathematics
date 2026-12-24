@@ -84,7 +84,10 @@ The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The
 | Individual compilations | Independent parser, evaluator, HVM and optional RTL comparisons | ![per program](https://img.shields.io/badge/-per_program-e4b23a?style=flat-square) |
 | RTL and synthesis | Two SAT obligations for 11 opcodes on a constrained two-stage datapath | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
 | `RET` (`0x2F`) / `CALL` (`0x2E`) fault squash | Lean 3 (`P1`–`P10`), SymbiYosys k-induction & BMC + negative control, `10,000` SW / `1,000` RTL differential, and `73/73` physical Tang Nano 20K runs ([`HCPU-RET-Verification-Evidence.zip`](evidence/ret/HCPU-RET-Verification-Evidence.zip)) | ![verified](https://img.shields.io/badge/-scoped_verified-3ee08a?style=flat-square) |
-| Full compiler, routed design, bitstream, board | Not yet proved | ![open](https://img.shields.io/badge/-open-8a99a6?style=flat-square) |
+| Full compiler | Tested: evaluator, HVM, RTL simulation and board gave the same output for 19 LISAN programs ([results](bahasa-hijaiyyah/hasil/data/programs.csv)). **No proof** for the whole language | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
+| Routed design | Static timing after routing: 30.83 MHz for a 27 MHz target ([report](evidence/ret/RET_FPGA_REPORT.md)). **No equivalence proof** between the RTL and the routed design | ![timing](https://img.shields.io/badge/-timing_met,_not_proved-e4b23a?style=flat-square) |
+| Bitstream | Identified by SHA-256: `087e3023…` before the `RET` fix, `b1d257dc…` after it ([report](evidence/ret/RET_FPGA_REPORT.md)). **No equivalence proof** between the design and the bitstream | ![open](https://img.shields.io/badge/-open-8a99a6?style=flat-square) |
+| Physical board | Tang Nano 20K: 19 LISAN programs matched on the bitstream before the `RET` fix; 73 of 73 runs of 10 test cases matched on the one after it. Tests cover only these programs | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
 
 <details>
 <summary><b>What the Lean proofs do and do not cover</b></summary>
