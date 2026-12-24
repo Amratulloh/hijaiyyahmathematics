@@ -61,6 +61,14 @@ Each module has a **Workbench** and a **3D Guide** (F1). **Tour all 17** walks t
 
 **Run · HVM** compares the evaluator with the virtual machine and checks HPG1 outputs. **Run · RTL** adds a third result from Verilog simulation in Icarus. A disagreement shows **MISMATCH**.
 
+### One codex, many media
+
+<img src=".github/assets/hci-codex-machine.jpg" width="100%" alt="Hijaiyyah Codex Intelligence (HCI) drawn as a rack machine. Seven modules, from bottom to top: Data, Exchange, Language, Machine, System, Security and sequence, and Intelligence codex. The base is Hijaiyyah Mathematics, Chapters I–III. One light conduit joins the base to all seven modules: 504 values, guards and results stay the same.">
+
+**Hijaiyyah Codex Intelligence (HCI)** is the arrangement of seven groups of codices on Hijaiyyah Mathematics, Chapters I–III. Each must carry the same 504 values, guards and operation results.
+
+<sub>Illustration of Figure IV.2 in <i>Hijaiyyah Mathematics, Volume I</i>. It maps the whole project; it is not a photograph of a device or a test result. Some components shown, such as Ka’bah, Jamrah, Hijrah and Portal 8888, are not part of this repository. For what has been checked here, see <a href="#verification-status">Verification status</a>.</sub>
+
 ## Verification status
 
 [Proofs, assumptions and reproduction steps](formal/README.md) · [Recorded checks](formal/evidence.json)
