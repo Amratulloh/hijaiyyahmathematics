@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src=".github/assets/hero.svg" width="100%" alt="HOM, Hijaiyyah Operating Machine: 28 Hijaiyyah letters on a glowing board">
+<img src=".github/assets/question.svg" width="100%" alt="How does the geometric structure of the 28 Hijaiyyah letters of the ‘Uthmānī rasm become formal mathematics and a technological architecture?">
 
 <br>
 
@@ -56,18 +57,7 @@ Each module has a **Workbench** and a **3D Guide** (F1). **Tour all 17** walks t
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  A["HM-28 Master Table<br/>28 letters × 18 components"] --> B["LISAN / HC source<br/>.hij programs"]
-  B --> C["Compiler<br/>HISA instructions"]
-  C --> D["HPG1 container"]
-  D --> E["HVM<br/>virtual machine"]
-  D --> F["HCPU RTL<br/>Verilog, 5-stage pipeline"]
-  F --> G["Gowin FPGA flow"]
-  B --> H["Evaluator"]
-  H -. "same output?" .-> E
-  E -. "same output?" .-> F
-```
+<img src=".github/assets/architecture.svg" width="100%" alt="Architecture: HM-28 Master Table, LISAN/HC source, compiler, HPG1 container, then HVM and HCPU RTL to the Gowin FPGA flow, with same-output checks between evaluator, HVM and RTL">
 
 **Run · HVM** compares the evaluator with the virtual machine and checks HPG1 outputs. **Run · RTL** adds a third result from Verilog simulation in Icarus. A disagreement shows **MISMATCH**.
 
