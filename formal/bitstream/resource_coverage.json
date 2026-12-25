@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T16:00:32.911710+00:00",
+  "generated_utc": "2026-12-25T11:05:35.020052+00:00",
   "status": "FORMALLY_VERIFIED_PARTIAL",
   "physical_bitstream_audit": {
     "path": "evidence/ret/after/fpga_build/loader_ret_fixed.fs",
@@ -21,7 +21,7 @@
     "module": "hcpu_controller",
     "device": "GW2AR-LV18QN88C8/I7 (GW2A-18C)",
     "fs_sha256": "f8b12f423971593d9ffbf7957b4dd67ae400acda902b4be609313a3a3e8050b6",
-    "unpacked_verilog_sha256": "dc34cd88241963bf91d238f442c28975767e11ea8a80aa8b59d64bd9260a2f55",
+    "unpacked_verilog_sha256": "9ab3a97ea59a67fb6c00510febe780af43b36e3643c543cd912dde19bd006111",
     "routed_luts": 7,
     "unpacked_luts": 7,
     "routed_obufs": 6,
@@ -42,12 +42,68 @@
       "mutated_frame_line": 680
     }
   },
+  "full_chip_unpack_consistency_check": {
+    "schema_version": "1.0",
+    "generated_utc": "2026-12-25T10:37:09.148943+00:00",
+    "classification": "CONFIGURATION_UNPACK_CONSISTENCY_CHECK_NOT_FORMAL_EQUIVALENCE (DP / CC)",
+    "top_module": "hcpu_gowin_top",
+    "device": "GW2AR-LV18QN88C8/I7 (GW2A-18C)",
+    "fresh_bitstream_sha256": "60b92b115f9b68342ee7d2fc8059b2688f62497ece761ab63c585ae05dc03088",
+    "fresh_bitstream_size_bytes": 7261512,
+    "archived_loader_ret_fixed_sha256": "b1d257dc077f6f0c4360cd3ad22ceca038540a8395ede5492e1eddd7585c1cfd",
+    "matches_archived_bitstream_byte_identical": false,
+    "bitstream_headers": [
+      "//CheckSum: 0xE6F7",
+      "//UserCode: 0x0000E6F7"
+    ],
+    "config_frame_rows": 2126,
+    "unpacked_verilog_sha256": "7c4f034d1f6c5ee4bf0d828fef5a238dec682332ebdb7c61cfba2fc751c01c8d",
+    "unpacked_verilog_lines": 1197802,
+    "unpacked_primitive_counts": {
+      "ALU": 825,
+      "BSRAM": 18,
+      "DFFCE": 7261,
+      "DFFE": 7722,
+      "DFFPE": 57,
+      "DFFRE": 148,
+      "DFFSE": 316,
+      "IBUF": 241,
+      "IOBUF": 5,
+      "LUT2": 1237,
+      "LUT4": 18316,
+      "MUX2": 20720,
+      "OBUF": 8,
+      "RAM16SDP4": 6
+    },
+    "routed_key_primitives": {
+      "LUT_total": 17773,
+      "MUX2_LUT5": 1980,
+      "MUX2_LUT6": 285,
+      "MUX2_LUT7": 119,
+      "MUX2_LUT8": 30,
+      "ALU": 2062,
+      "DFF_total": 5093,
+      "BSRAM_total": 8,
+      "IOB_total": 16
+    },
+    "negative_control": {
+      "mutated_frame_line": 100,
+      "gowin_unpack_returncode": 1,
+      "stderr_tail": [
+        "    assert crc1 == crc2, f\"Not equal {crc1} {crc2} for {crcdat}\"",
+        "           ^^^^^^^^^^^^",
+        "AssertionError: Not equal 61524 38703 for bytearray(b\"\\xff\\xff\\xff\\xff\\xff\\xff\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x07\\x9e\\x03\\xcb\\xf8\\xd0\\x07\\x808\\xe3\\xb8\\xbf\\rM\\xf9w\\x9e\\x7f\\xcd\\xf1\\xd2?\\xcfY\\xe3\\xf8\\x7f\\x0e-\\xf8\\xf7\\x92\\x1d\\xff\\xf1\\xf0=\\xae9\\xc0(\\xaf\\r\\xc1P7\\x9e\\x02\\xcb\\xb0\\xc0\\xb7Cx`=\\xef\\x0c\\x00X\\x07\\x96#\\xcf\\xb4\\xc0\\x0e\\xcc\\x19c\\x1c>\\r\\x04\\xda\\xc7\\x9e?\\x8fq\\xd6k\\x86x`\\xf8\\x7f\\xbc&\\x98\\xe6\\xd42\\xef\\xf9\\xfa]\\x8e=\\xf0\\xebs\\x1eg\\x98\\xe6[3\\xcbq\\xf6;\\x87\\x19\\xf0\\xdc\\x7f\\x9f\\xe1\\xad\\xf7\\xce\\x02\\x83\\xf0\\xc0\\x19\\x85\\x11\\xe0<7\\x1f\\xe7\\xb9\\xf7\\xdd\\x8b\\xcfp\\xe4;\\xcbq\\xe1\\xf8:\\rc\\xfe\\xb1\\x9e9\\xcf\\xf0\\xf4\\x7f\\x8f\\x19c<?\\x1c\\xe7z\\xf1\\x9f\\x1c\\xcf\\xb3\\xd6_\\x8f\\x19\\xe3\\xdc\\xf7\\x1ea\\x99\\xf6\\x96\\x02\\xcb}\\xf8_\\xcf9\\xb3\\x14;\\x1cG\\xbd\\xf7\\x94\\x1cO\\xd0\\xd2\\x7f\\x8d|\\xe04\\xf7\\x9f\\xa2\\xf83\\x96\\x0b\\xcf\\xf0\\xe7]\\x8fy\\xb34<\\x9c\\xd7\\xf8\\xe7\\x94?G\\xb1\\xfc_\\x86p\\x03\\xfc\\xf3\\x1c\\x87\\xb8w\\x9f8\\x0f\\xb1\\xc2_\\x87x\\xc3\\xf4\\xfe\\x0c\\xc3\\xf0\\xf7\\x96!\\xcbR\\xc2\\xf3\\x8f\\t\\xe3\\xfc\\xdf\\x14a\\xb8\\x92\\x8f\\x02\\x8b\\xf1\\xe2Q\\x8fY\\xc0\\x1c;\\x1c\\'\\xfag\\x86\\x03\\xc3\\xf3\\xf2\\xff\\x879\\xe0\\xfc\\xfb\\x0e\\x07\\xf8\\xe5\\x9e\\x7f\\xc7\\xb4\\xd2\\x1f\\x8fx\\xf0<\\xab\\x1d%\\xf8\\xe7\\x8f\\xbaE\\xf0\\xe4k\\x8dy\\xe0<\\xde\\x14\\xc1\\xd8\\xe7\\x9e\\x0f\\x87\\xe0\\xa2[\\x8eY\\xe0\\xfc\\xb7\\x1d%\\xf8\\xf7\\x1e\\x0b\\xcf\\xf0\\xc0/\\x8fac<\\xff\\x1d\\x83\\xd0\\xf3\\x9a\\x0bC\\xf1\\xe2\\x1eG9\\xe0\\xbc?\\x1ce\\xec\\xe7\\x8a2Kp\\xfa_\\x87\\x19c\\xd4>\\x0e\\x05xw\\x8e1\\xcf\\xf1\\xe2K\\x84y\\xe7\\xfc?\\x1a\\'\\xb8`\\x00\\x00\\x00\\x00\\x08\\x00\\x00\\x00\")"
+      ],
+      "pass": true
+    }
+  },
+  "full_chip_epistemic_note": "Full-chip hcpu_gowin_top gowin_pack -> gowin_unpack audit is a CONFIGURATION UNPACK CONSISTENCY CHECK (DP / CC) \u2014 NOT a formal semantic equivalence proof over all ~1.19M unpacked Verilog lines.",
   "supported_resources": [
     "LUT1..LUT4 16-bit INIT truth tables (Apicula GW2A-18C database)",
     "DFF* flip-flop configuration & clock/reset routing",
     "IOB physical pin bindings (QN88 package)",
     "GW2A-18C IDCODE (0x0000081B) & configuration frame CRC integrity",
-    "BSRAM / ALU primitives (present in full-chip bitstream; full-chip unpack takes >3m without numpy)"
+    "Full-chip BSRAM (18/18), RAM16SDP4 (6/6), ALU, LUT, MUX2, DFF, IOB decoded by Apicula gowin_unpack (consistency check DP/CC, NOT formal equivalence)"
   ],
   "unsupported_or_trusted_vendor_resources": [
     "Proprietary Gowin GW2A-18C silicon fuse-to-transistor implementation",

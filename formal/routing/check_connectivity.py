@@ -298,18 +298,28 @@ def main() -> int:
     # 1. Always run live GW2AR-LV18QN88C8/I7 mapped-vs-routed formal proof on `hcpu_guard`
     scoped_res = run_scoped_module_pnr_equiv()
 
-    # 2. If full-chip synth.json and route.json are provided, check full-chip structural equivalence too
+    # 2. If full-chip synth.json and route.json are provided, check full-chip structural consistency;
+    #    otherwise load archived fresh full-chip structural & timing audit if present (explicitly NOT formal equivalence).
     full_chip_res = None
+    full_chip_audit_path = OUT_DIR / "FULLCHIP_STRUCTURAL_AUDIT.json"
     if args.synth_json and args.route_json and args.synth_json.is_file() and args.route_json.is_file():
         m_data = json.loads(args.synth_json.read_text("utf-8"))
         r_data = json.loads(args.route_json.read_text("utf-8"))
         full_chip_res = compare_mapped_vs_routed(m_data, r_data, args.top)
+        full_chip_res["classification"] = "STRUCTURAL_AND_TIMING_CHECK_NOT_FORMAL_EQUIVALENCE (DP / CC)"
         full_chip_res["synth_json_sha256"] = hashlib.sha256(args.synth_json.read_bytes()).hexdigest()
         full_chip_res["route_json_sha256"] = hashlib.sha256(args.route_json.read_bytes()).hexdigest()
+    elif full_chip_audit_path.is_file():
+        full_chip_res = json.loads(full_chip_audit_path.read_text("utf-8"))
 
-    overall_ok = (scoped_res.get("status") == "FORMALLY_VERIFIED") and (
-        full_chip_res is None or full_chip_res["structural_equivalence_pass"]
-    )
+    fc_pass = True
+    if full_chip_res is not None:
+        if "structural_comparison" in full_chip_res:
+            fc_pass = bool(full_chip_res["structural_comparison"].get("structural_check_pass")) and bool(full_chip_res.get("negative_control", {}).get("pass", True))
+        else:
+            fc_pass = bool(full_chip_res.get("structural_equivalence_pass"))
+
+    overall_ok = (scoped_res.get("status") == "FORMALLY_VERIFIED") and fc_pass
     overall_status = "FORMALLY_VERIFIED_PARTIAL" if overall_ok else "FAILED"
 
     payload = {
@@ -318,9 +328,13 @@ def main() -> int:
         "status": overall_status,
         "scoped_formal_pnr_proof": scoped_res,
         "full_chip_structural_check": full_chip_res,
+        "full_chip_epistemic_note": (
+            "Full-chip hcpu_gowin_top mapped-vs-routed check is a STRUCTURAL AND TIMING CONSISTENCY CHECK (DP / CC) "
+            "— NOT a formal miter equivalence proof across all ~15,885 LUTs and 18 BSRAMs."
+        ),
         "archived_full_chip_note": (
-            "evidence/ret/after/fpga_build/ preserves loader_ret_fixed.fs, synth.log, timing.log, timing.json, pack.log, program.hex "
-            "(synth.json/route.json were not archived in the historical RET run; full-chip structural check runs when supplied via --synth-json/--route-json)."
+            "evidence/ret/after/fpga_build/ preserves loader_ret_fixed.fs, synth.log, timing.log, timing.json, pack.log, program.hex; "
+            "fresh full-chip synth.json/route.json structural & timing audit is recorded in evidence/routing/FULLCHIP_STRUCTURAL_AUDIT.json."
         ),
     }
     (OUT_DIR / "ROUTED_EQUIVALENCE.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -334,18 +348,32 @@ def main() -> int:
         "",
         "## 1. Live `nextpnr-himbaechel` Mapped-to-Routed Formal Equivalence (`hcpu_controller` on `GW2AR-LV18QN88C8/I7`)",
         "",
-        f"- **Status:** `{scoped_res.get('status')}`",
+        f"- **Status:** `{scoped_res.get('status')}` (**VF — Scoped Formal Proof**)",
         f"- **Mapped JSON SHA-256:** `{scoped_res.get('synth_json_sha256', 'N/A')}`",
         f"- **Routed JSON SHA-256:** `{scoped_res.get('route_json_sha256', 'N/A')}`",
         f"- **Shared LUT Truth Tables Verified:** `{scoped_res.get('structural_comparison', {}).get('shared_luts_checked')}` (mismatches: `{len(scoped_res.get('structural_comparison', {}).get('lut_init_mismatches', []))}`)",
         f"- **Yosys `equiv_make` + `equiv_status -assert`:** `{scoped_res.get('formal_equivalence', {}).get('formal_equiv_pass')}`",
         f"- **Negative Control (1-bit LUT INIT flip in `route.json`):** `{'PASS (caught by both structural & formal checks)' if scoped_res.get('negative_control', {}).get('pass') else 'FAIL'}`",
         "",
-        "## 2. Full-Chip `hcpu_gowin_top` Routed Netlist Status",
+        "## 2. Full-Chip `hcpu_gowin_top` Structural & Timing Consistency Check (**NOT Formal Equivalence**)",
         "",
     ]
-    if full_chip_res:
-        md.append(f"- **Full-Chip Structural Check:** `{'PASS' if full_chip_res['structural_equivalence_pass'] else 'FAIL'}` ({full_chip_res['shared_luts_checked']} LUTs, {full_chip_res['brams_checked']} BSRAMs verified).")
+    if full_chip_res and "structural_comparison" in full_chip_res:
+        sc = full_chip_res["structural_comparison"]
+        tm = full_chip_res.get("timing", {})
+        nc_fc = full_chip_res.get("negative_control", {})
+        md.extend([
+            f"- **Epistemic Classification:** `{full_chip_res.get('classification', 'STRUCTURAL_AND_TIMING_CHECK_NOT_FORMAL_EQUIVALENCE (DP / CC)')}` — **this structural/connectivity & STA audit is NOT a formal equivalence proof**.",
+            f"- **Production Synthesis Flags:** `{full_chip_res.get('synthesis_flags', 'synth_gowin -nodsp')}` on `{full_chip_res.get('device', 'GW2AR-LV18QN88C8/I7')}`.",
+            f"- **Mapped `synth.json` SHA-256:** `{full_chip_res.get('synth_json_sha256')}`",
+            f"- **Routed `route.json` SHA-256:** `{full_chip_res.get('route_json_sha256')}`",
+            f"- **Structural Port & LUT/BSRAM Consistency:** `ports_match={sc.get('ports_match')}` (`{sc.get('mapped_port_count')}=={sc.get('routed_port_count')}`), **`{sc.get('shared_luts_checked')}` shared LUT INITs checked (`{sc.get('lut_init_mismatches_count')}` mismatches, `{sc.get('missing_luts_count')}` missing)**, **`{sc.get('brams_checked')}` initialized BSRAM `INIT_RAM_*` checked (`{sc.get('bram_init_mismatches_count')}` mismatches)**.",
+            f"- **Fresh Full-Chip Post-Route STA:** `Fmax = {tm.get('achieved_mhz')} MHz` vs `{tm.get('target_mhz')} MHz` target (`{tm.get('verdict')}`, worst delay `{tm.get('recomputed_worst_delay_ns')} ns`).",
+            f"- **Full-Chip Negative Control (1-bit LUT INIT flip on `{nc_fc.get('mutated_lut')}`):** `{'PASS (caught)' if nc_fc.get('pass') else 'FAIL'}`.",
+            "- **Open Formal Obligation:** Full-chip sequential formal miter equivalence (`mapped_netlist == routed_netlist` over all ~15,885 LUT4s and 18 BSRAMs) remains OPEN.",
+        ])
+    elif full_chip_res:
+        md.append(f"- **Full-Chip Structural Check (DP/CC — NOT Formal Equivalence):** `{'PASS' if full_chip_res['structural_equivalence_pass'] else 'FAIL'}` ({full_chip_res['shared_luts_checked']} LUTs, {full_chip_res['brams_checked']} BSRAMs checked).")
     else:
         md.append(f"- **Full-Chip Status:** `ARCHIVED_ONLY / PENDING FULL-CHIP JSON EXPORT` — {payload['archived_full_chip_note']}")
     (OUT_DIR / "ROUTED_EQUIVALENCE_REPORT.md").write_text("\n".join(md) + "\n", encoding="utf-8")

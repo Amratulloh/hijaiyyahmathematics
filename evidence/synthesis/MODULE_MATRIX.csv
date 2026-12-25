@@ -1,22 +1,25 @@
-module,description,generic_synth_status,generic_engine,gw2a_mapped_status,gw2a_engine
-hcpu_writeback,Pipeline writeback multiplexer,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_forward,Pipeline data forwarding unit,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_controller,Pipeline hazard/stall/flush/halt_squash controller,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_guard,"Hardware Six-Guard (G1-G4, T1-T2, U, rho)",FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_rom,Sealed 28-letter Master Table ROM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_timer,Hardware free-running counter & compare timer,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_decode,H-ISA instruction decoder,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_hisab,HISAB nibble-pack & CRC-32 unit (with hcpu_guard),FORMALLY_VERIFIED,abc_fraig_cec,FORMALLY_VERIFIED,abc_fraig_cec
-hcpu_uart_tx,UART 8N1 transmitter FSM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec
-hcpu_uart_rx,UART 8N1 receiver FSM (full FSM recoding enabled),FORMALLY_VERIFIED,abc_dsec_post_reset,FORMALLY_VERIFIED,abc_dsec_post_reset
-hcpu_fetch,Instruction fetch & pc_valid stage,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec
-hcpu_trap,Trap / supervisor / EPC bypass unit,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec
-hcpu_video_timing,VESA 640x480@60Hz video timing generator,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_font_rom,8x16 bitmap glyph font ROM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_layout_rom,Dashboard panel geometry layout ROM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct
-hcpu_page_key,Debounced hardware page-switch controller,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec
-hcpu_telemetry,CPU live telemetry capture unit,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec
-hcpu_compositor,Pixel compositor combinational pipeline,FORMALLY_VERIFIED,abc_fraig_cec,FORMALLY_VERIFIED,abc_fraig_cec
-hcpu_text_render,Character cell text renderer,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,abc_dsec
-hcpu_mul,32-bit shift-add multiplier (algebraic proof in MulShiftAdd.lean),TIMEOUT,yosys_equiv_induct,TIMEOUT,yosys_equiv_induct
-hcpu_mmio,"MMIO window, UART RX, Timer & SDIO 1-bit wrapper",TIMEOUT,yosys_equiv_induct,UNPROVEN,yosys_equiv_induct
+module,description,generic_synth_status,generic_engine,gw2a_mapped_status,gw2a_engine,gw2a_prod_nodsp_status,gw2a_prod_nodsp_engine
+hcpu_writeback,Pipeline writeback multiplexer,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_cec
+hcpu_forward,Pipeline data forwarding unit,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_cec
+hcpu_controller,Pipeline hazard/stall/flush/halt_squash controller,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_guard,"Hardware Six-Guard (G1-G4, T1-T2, U, rho)",FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_cec
+hcpu_rom,Sealed 28-letter Master Table ROM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_cec
+hcpu_timer,Hardware free-running counter & compare timer,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_decode,H-ISA instruction decoder,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_hisab,HISAB nibble-pack & CRC-32 unit (with hcpu_guard),FORMALLY_VERIFIED,abc_fraig_cec,FORMALLY_VERIFIED,abc_fraig_cec,FORMALLY_VERIFIED,prod_nodsp_cec
+hcpu_uart_tx,UART 8N1 transmitter FSM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_uart_rx,UART 8N1 receiver FSM (full FSM recoding enabled),FORMALLY_VERIFIED,abc_dsec_post_reset,FORMALLY_VERIFIED,abc_dsec_post_reset,FORMALLY_VERIFIED,prod_nodsp_dsec_rst
+hcpu_fetch,Instruction fetch & pc_valid stage,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_trap,Trap / supervisor / EPC bypass unit,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_video_timing,VESA 640x480@60Hz video timing generator,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_font_rom,8x16 bitmap glyph font ROM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,UNPROVEN,prod_nodsp_cec
+hcpu_layout_rom,Dashboard panel geometry layout ROM,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,yosys_equiv_induct,UNPROVEN,prod_nodsp_cec
+hcpu_page_key,Debounced hardware page-switch controller,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_telemetry,CPU live telemetry capture unit,FORMALLY_VERIFIED,yosys_equiv_induct,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_compositor,Pixel compositor combinational pipeline,FORMALLY_VERIFIED,abc_fraig_cec,FORMALLY_VERIFIED,abc_fraig_cec,FORMALLY_VERIFIED,prod_nodsp_cec
+hcpu_text_render,Character cell text renderer,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,abc_dsec,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_dashboard,Integrated 6-module HDMI dashboard subsystem,FORMALLY_VERIFIED,abc_dsec_aig,FORMALLY_VERIFIED,abc_dsec_aig,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_regfile,"Core 2,936-bit register file (18x32 GPR + 16x144 H-Reg + 16 hreg_ovf + 8 FLAGS + 32 PC)",FORMALLY_VERIFIED,abc_dsec_aig,FORMALLY_VERIFIED,abc_dsec_aig,FORMALLY_VERIFIED,prod_nodsp_dsec
+hcpu_codex_alu,18D Hybit Codex ALU (per-lane identities proved; 14-lane adder tree & 14-cycle HDOT unproved),TIMEOUT,abc_dsec_aig,TIMEOUT,abc_dsec_aig,TIMEOUT,prod_nodsp_dsec
+hcpu_mul,32-bit shift-add multiplier (algebraic proof in MulShiftAdd.lean),TIMEOUT,yosys_equiv_induct,TIMEOUT,yosys_equiv_induct,TIMEOUT,prod_nodsp_cec
+hcpu_mmio,"MMIO window, UART RX, Timer & SDIO 1-bit wrapper",TIMEOUT,yosys_equiv_induct,UNPROVEN,yosys_equiv_induct,UNPROVEN,prod_nodsp_dsec

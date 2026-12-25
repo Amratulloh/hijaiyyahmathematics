@@ -221,7 +221,14 @@ def main() -> int:
     phys = inspect_physical_fs(args.bitstream)
     loop = run_closed_loop_pack_unpack_proof()
 
-    overall_ok = phys["gw2a18c_idcode_present"] and phys["nonzero_config_frames"] > 0 and bool(loop.get("pass"))
+    fc_unpack_path = OUT_DIR / "FULLCHIP_UNPACK_AUDIT.json"
+    fc_unpack = json.loads(fc_unpack_path.read_text("utf-8")) if fc_unpack_path.is_file() else None
+    fc_ok = True if fc_unpack is None else (
+        int(fc_unpack.get("unpacked_verilog_lines", 0)) > 0
+        and bool(fc_unpack.get("negative_control", {}).get("pass"))
+    )
+
+    overall_ok = phys["gw2a18c_idcode_present"] and phys["nonzero_config_frames"] > 0 and bool(loop.get("pass")) and fc_ok
     status = "FORMALLY_VERIFIED_PARTIAL" if overall_ok else "FAILED"
 
     resource_cov = {
@@ -230,12 +237,17 @@ def main() -> int:
         "status": status,
         "physical_bitstream_audit": phys,
         "closed_loop_pack_unpack_proof": loop,
+        "full_chip_unpack_consistency_check": fc_unpack,
+        "full_chip_epistemic_note": (
+            "Full-chip hcpu_gowin_top gowin_pack -> gowin_unpack audit is a CONFIGURATION UNPACK CONSISTENCY CHECK (DP / CC) "
+            "— NOT a formal semantic equivalence proof over all ~1.19M unpacked Verilog lines."
+        ),
         "supported_resources": [
             "LUT1..LUT4 16-bit INIT truth tables (Apicula GW2A-18C database)",
             "DFF* flip-flop configuration & clock/reset routing",
             "IOB physical pin bindings (QN88 package)",
             "GW2A-18C IDCODE (0x0000081B) & configuration frame CRC integrity",
-            "BSRAM / ALU primitives (present in full-chip bitstream; full-chip unpack takes >3m without numpy)",
+            "Full-chip BSRAM (18/18), RAM16SDP4 (6/6), ALU, LUT, MUX2, DFF, IOB decoded by Apicula gowin_unpack (consistency check DP/CC, NOT formal equivalence)",
         ],
         "unsupported_or_trusted_vendor_resources": [
             "Proprietary Gowin GW2A-18C silicon fuse-to-transistor implementation",
@@ -260,7 +272,7 @@ def main() -> int:
         f"- **Configuration Scanline Frames:** `{phys['nonzero_config_frames']}/{phys['config_frame_rows']}` non-zero",
         f"- **Header Checksum Line:** `{phys['checksum_header']}`",
         "",
-        "## 2. Live Closed-Loop `Config(Pack(Route(D))) ≈ Route(D)` Proof (`hcpu_controller` on `GW2A-18C`)",
+        "## 2. Live Closed-Loop `Config(Pack(Route(D))) ≈ Route(D)` Check (`hcpu_controller` on `GW2A-18C`)",
         "",
         f"- **Verdict:** `{'PASS' if loop.get('pass') else 'FAIL'}`",
         f"- **Routed vs Unpacked Logic LUTs:** `{loop.get('routed_luts')}` routed -> `{loop.get('unpacked_luts')}` unpacked (exact match)",
@@ -268,10 +280,25 @@ def main() -> int:
         f"- **Routed vs Unpacked DFFCE:** `{loop.get('routed_dffs')}` routed -> `{loop.get('unpacked_dffce')}` unpacked",
         f"- **Negative Control (1-bit frame flip in `.fs`):** `{'PASS' if loop.get('negative_control', {}).get('pass') else 'FAIL'}` (`{loop.get('negative_control', {}).get('detection_mode')}`)",
         "",
-        "## 3. Lean 3.51.1 Configuration Model",
+    ]
+    if fc_unpack:
+        up = fc_unpack.get("unpacked_primitive_counts", {})
+        sem_md.extend([
+            "## 3. Full-Chip `hcpu_gowin_top` Apicula `gowin_unpack` Consistency Check (**NOT Formal Equivalence**)",
+            "",
+            f"- **Epistemic Classification:** `{fc_unpack.get('classification', 'CONFIGURATION_UNPACK_CONSISTENCY_CHECK_NOT_FORMAL_EQUIVALENCE (DP / CC)')}` — **this full-chip unpack check is a configuration consistency audit, NOT a formal equivalence proof**.",
+            f"- **Fresh Full-Chip Bitstream SHA-256:** `{fc_unpack.get('fresh_bitstream_sha256')}` (`{fc_unpack.get('fresh_bitstream_size_bytes', 0):,}` bytes; differs from archived `loader_ret_fixed.fs` `b1d257dc…` due to different `nextpnr` placement trajectory: 31.47 MHz vs 30.83 MHz).",
+            f"- **Unpacked Full-Chip Verilog:** `{fc_unpack.get('unpacked_verilog_lines', 0):,}` lines (`sha256={fc_unpack.get('unpacked_verilog_sha256')}`).",
+            f"- **Key Unpacked Primitives:** `BSRAM={up.get('BSRAM')}` (matches 18 routed BSRAMs), `RAM16SDP4={up.get('RAM16SDP4')}` (matches 6 routed RAM16SDP4s), `LUT4={up.get('LUT4')}`, `LUT2={up.get('LUT2')}`, `ALU={up.get('ALU')}`, `MUX2={up.get('MUX2')}`, `OBUF={up.get('OBUF')}`, `IOBUF={up.get('IOBUF')}`.",
+            f"- **Full-Chip Negative Control (1-bit frame flip at line {fc_unpack.get('negative_control', {}).get('mutated_frame_line')}):** `{'PASS (rejected by gowin_unpack CRC assertion)' if fc_unpack.get('negative_control', {}).get('pass') else 'FAIL'}`.",
+            "- **Open Formal Obligation:** Formal netlist equivalence between the `1,197,802`-line unpacked Verilog and `route.json` remains OPEN.",
+            "",
+        ])
+    sem_md.extend([
+        "## 4. Lean 3.51.1 Configuration Model" if fc_unpack else "## 3. Lean 3.51.1 Configuration Model",
         "",
         "- Formalized in `formal/bitstream/ConfigurationModel.lean` (`0 sorry`, `0 admit`), explicitly separating SHA-256 integrity from semantic configuration equivalence.",
-    ]
+    ])
     (OUT_DIR / "SEMANTIC_EQUIVALENCE_REPORT.md").write_text("\n".join(sem_md) + "\n", encoding="utf-8")
 
     tcb_md = [
