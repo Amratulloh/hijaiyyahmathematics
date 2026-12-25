@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "generated_utc": "2026-12-24T15:53:52.358300+00:00",
+  "status": "BOUNDED_PROOF",
+  "total_enum_opcodes": 105,
+  "rtl_implemented_opcodes": 84,
+  "rtl_opcodes_symbolically_verified": 84,
+  "software_only_opcodes": 21,
+  "families": [
+    {
+      "family_id": 0,
+      "name": "System_Arithmetic_Bitwise_Shift",
+      "opcode_count": 23,
+      "opcodes": [
+        "NOP",
+        "HALT",
+        "MOV",
+        "MOVI",
+        "ERET",
+        "SYSCALL",
+        "FRD",
+        "FWR",
+        "ADD",
+        "ADDI",
+        "SUB",
+        "MUL",
+        "AND",
+        "OR",
+        "XOR",
+        "NOT",
+        "SHL",
+        "SHR",
+        "ANDI",
+        "ORI",
+        "XORI",
+        "SHLI",
+        "SHRI"
+      ],
+      "proof": {
+        "pass": true,
+        "returncode": 0,
+        "expected": "PASS",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:51:44 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam0-sab0-z170_xk4\\work] DONE (PASS, rc=0)",
+          ""
+        ]
+      },
+      "negative_control": {
+        "description": "XOR specification mutated to OR -> MUST FAIL",
+        "pass": true,
+        "returncode": 0,
+        "expected": "FAIL",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:51:55 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam0-sab1-qs1av5cr\\work] DONE (FAIL, rc=0)",
+          ""
+        ]
+      }
+    },
+    {
+      "family_id": 1,
+      "name": "Compare_Branch_ControlFlow",
+      "opcode_count": 9,
+      "opcodes": [
+        "CMP",
+        "CMPI",
+        "JMP",
+        "JEQ",
+        "JNE",
+        "JGD",
+        "JNGD",
+        "CALL",
+        "RET"
+      ],
+      "proof": {
+        "pass": true,
+        "returncode": 0,
+        "expected": "PASS",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:52:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam1-sab0-g37i6le2\\work] DONE (PASS, rc=0)",
+          ""
+        ]
+      },
+      "negative_control": {
+        "description": "CMP FLAG_Z polarity inverted -> MUST FAIL",
+        "pass": true,
+        "returncode": 0,
+        "expected": "FAIL",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:52:13 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam1-sab1-609ygk4n\\work] DONE (FAIL, rc=0)",
+          ""
+        ]
+      }
+    },
+    {
+      "family_id": 2,
+      "name": "Memory_Stack_IO_HaltErr",
+      "opcode_count": 7,
+      "opcodes": [
+        "LOAD",
+        "STORE",
+        "PUSH",
+        "POP",
+        "PRINT",
+        "EMITS",
+        "HALT_ERR"
+      ],
+      "proof": {
+        "pass": true,
+        "returncode": 0,
+        "expected": "PASS",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:52:21 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam2-sab0-s24kjow2\\work] DONE (PASS, rc=0)",
+          ""
+        ]
+      },
+      "negative_control": {
+        "description": "EMITS enable negated -> MUST FAIL",
+        "pass": true,
+        "returncode": 0,
+        "expected": "FAIL",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:52:33 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam2-sab1-b8o9fywv\\work] DONE (FAIL, rc=0)",
+          ""
+        ]
+      }
+    },
+    {
+      "family_id": 3,
+      "name": "Codex_Guard_HISAB",
+      "opcode_count": 17,
+      "opcodes": [
+        "HLOAD",
+        "HCADD",
+        "CGET",
+        "CSET",
+        "CMOV",
+        "CZERO",
+        "CEQ",
+        "CRHO",
+        "CU",
+        "CTHETA",
+        "CMOD4",
+        "HNRM2",
+        "HDIST",
+        "HDOT",
+        "HPACK",
+        "HCRC",
+        "HGRD"
+      ],
+      "proof": {
+        "pass": true,
+        "returncode": 0,
+        "expected": "PASS",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:52:53 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam3-sab0-y70oslya\\work] DONE (PASS, rc=0)",
+          ""
+        ]
+      },
+      "negative_control": {
+        "description": "CZERO identity mutated to 1 -> MUST FAIL",
+        "pass": true,
+        "returncode": 0,
+        "expected": "FAIL",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:53:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam3-sab1-oqn25503\\work] DONE (FAIL, rc=0)",
+          ""
+        ]
+      }
+    },
+    {
+      "family_id": 4,
+      "name": "Native_28_Hijaiyyah_Letters",
+      "opcode_count": 28,
+      "opcodes": [
+        "L_ALIF",
+        "L_BA",
+        "L_TA",
+        "L_TSA",
+        "L_JIM",
+        "L_HA",
+        "L_KHA",
+        "L_DAL",
+        "L_DZAL",
+        "L_RA",
+        "L_ZAY",
+        "L_SIN",
+        "L_SYIN",
+        "L_SHAD",
+        "L_DHAD",
+        "L_THA",
+        "L_ZHA",
+        "L_AIN",
+        "L_GHAIN",
+        "L_FA",
+        "L_QAF",
+        "L_KAF",
+        "L_LAM",
+        "L_MIM",
+        "L_NUN",
+        "L_WAW",
+        "L_HAA",
+        "L_YA"
+      ],
+      "proof": {
+        "pass": true,
+        "returncode": 0,
+        "expected": "PASS",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:53:39 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam4-sab0-p83e46g5\\work] DONE (PASS, rc=0)",
+          ""
+        ]
+      },
+      "negative_control": {
+        "description": "Letter ROM 1-based offset dropped (+0 instead of +1) -> MUST FAIL",
+        "pass": true,
+        "returncode": 0,
+        "expected": "FAIL",
+        "zero_undriven_warnings": true,
+        "tail": [
+          "SBY 22:53:51 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p4-fam4-sab1-unsmny8e\\work] DONE (FAIL, rc=0)",
+          ""
+        ]
+      }
+    }
+  ]
+}

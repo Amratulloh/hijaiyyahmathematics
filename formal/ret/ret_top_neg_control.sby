@@ -1,0 +1,36 @@
+[options]
+mode bmc
+depth 12
+expect fail
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -formal -I. hcpu_top.v hcpu_fetch.v hcpu_decode.v hcpu_execute.v hcpu_memory.v hcpu_writeback.v hcpu_regfile.v hcpu_forward.v hcpu_controller.v hcpu_rom.v hcpu_guard.v hcpu_codex_alu.v hcpu_hisab.v hcpu_uart_tx.v hcpu_uart_rx.v hcpu_timer.v hcpu_mmio.v hcpu_trap.v hcpu_dataram.v hcpu_mul.v hcpu_sdio.v
+prep -top hcpu_top
+
+[files]
+evidence/ret/before/sby_stage/hcpu_pkg.vh
+evidence/ret/before/sby_stage/hcpu_ret_top_props.vh
+evidence/ret/before/sby_stage/hcpu_top.v
+evidence/ret/before/sby_stage/hcpu_fetch.v
+evidence/ret/before/sby_stage/hcpu_decode.v
+evidence/ret/before/sby_stage/hcpu_execute.v
+evidence/ret/before/sby_stage/hcpu_memory.v
+evidence/ret/before/sby_stage/hcpu_writeback.v
+evidence/ret/before/sby_stage/hcpu_regfile.v
+evidence/ret/before/sby_stage/hcpu_forward.v
+evidence/ret/before/sby_stage/hcpu_controller.v
+evidence/ret/before/sby_stage/hcpu_rom.v
+evidence/ret/before/sby_stage/hcpu_guard.v
+evidence/ret/before/sby_stage/hcpu_codex_alu.v
+evidence/ret/before/sby_stage/hcpu_hisab.v
+evidence/ret/before/sby_stage/hcpu_uart_tx.v
+evidence/ret/before/sby_stage/hcpu_uart_rx.v
+evidence/ret/before/sby_stage/hcpu_timer.v
+evidence/ret/before/sby_stage/hcpu_mmio.v
+evidence/ret/before/sby_stage/hcpu_trap.v
+evidence/ret/before/sby_stage/hcpu_dataram.v
+evidence/ret/before/sby_stage/hcpu_mul.v
+evidence/ret/before/sby_stage/hcpu_sdio.v

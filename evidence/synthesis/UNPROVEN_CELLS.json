@@ -1,0 +1,85 @@
+{
+  "generated_utc": "2026-12-24T19:39:18.927227+00:00",
+  "trusted_primitives_model": "+/gowin/cells_sim.v (Yosys documented Gowin GW2A cell library)",
+  "engines": [
+    "yosys_equiv_induct",
+    "abc_fraig_cec",
+    "abc_dsec",
+    "abc_dsec_post_reset"
+  ],
+  "algebraic_multiplier_proof": "formal/synthesis/MulShiftAdd.lean (Lean 3.51.1 live-verified: shift_add_eq_mul_mod & hcpu_mul_32_exact, 0 sorry)",
+  "negative_controls": {
+    "nc1_yosys_equiv_sabotaged_controller": {
+      "pass": true,
+      "returncode": 1
+    },
+    "nc2_abc_dsec_sabotaged_uart_tx_gw2a": {
+      "pass": true,
+      "returncode": 0,
+      "tail": [
+        "tx_out_DFFP_Q_D_LUT4_F_I0_DFFCE_Q_CE_LUT4_F_I3_LUT3_F_I2_LUT4_I1.s3[4], tx_out_DFFP_Q_D_LUT4_F_I0_LUT4_I0_F_LUT4_F.s2[3], tx_out_DFFP_Q_D_LUT4_F_I0_LUT4_I0_I3_LUT4_F.s3[1], tx_out_DFFP_Q_D_LUT4_F_I0_LUT4_I0_I3_LUT4_F.s3[2] ...",
+        "Networks are NOT EQUIVALENT after simulation.   Time =     0.17 sec"
+      ]
+    },
+    "all_pass": true
+  },
+  "unproven_entries": [
+    {
+      "module": "hcpu_mul",
+      "stage": "generic_synth",
+      "status": "TIMEOUT",
+      "engine": "yosys_equiv_induct",
+      "tail": [
+        "13.14. Executing CHECK pass (checking for obvious problems).",
+        "Checking module equiv...",
+        "Found and reported 0 problems.",
+        "",
+        "14. Executing EQUIV_SIMPLE pass."
+      ]
+    },
+    {
+      "module": "hcpu_mul",
+      "stage": "gw2a_mapped",
+      "status": "TIMEOUT",
+      "engine": "yosys_equiv_induct",
+      "tail": [
+        "16.14. Executing CHECK pass (checking for obvious problems).",
+        "Checking module equiv...",
+        "Found and reported 0 problems.",
+        "",
+        "17. Executing EQUIV_SIMPLE pass."
+      ]
+    },
+    {
+      "module": "hcpu_mmio",
+      "stage": "generic_synth",
+      "status": "TIMEOUT",
+      "engine": "yosys_equiv_induct",
+      "tail": [
+        "ABC: + &nf ",
+        "ABC: + &put ",
+        "ABC: + write_blif <abc-temp-dir>/output.blif ",
+        "",
+        "14.22.178.2. Re-integrating ABC results."
+      ]
+    },
+    {
+      "module": "hcpu_mmio",
+      "stage": "gw2a_mapped",
+      "status": "UNPROVEN",
+      "engine": "yosys_equiv_induct",
+      "tail": [
+        "22.1. Executing HIERARCHY pass (managing design hierarchy).",
+        "",
+        "22.1.1. Analyzing design hierarchy..",
+        "Top module:  \\equiv",
+        "ERROR: Module `\\SDPX9B' referenced in module `\\equiv' in cell `\\u_sdio.sbuf.0.0_gate' is not part of the design."
+      ]
+    }
+  ],
+  "remaining_unproved_top_modules": [
+    "hcpu_mul (32x32 shift-add gate-level SAT timeout; algebraic exactness proved in Lean 3.51.1 MulShiftAdd.lean)",
+    "hcpu_memory (gw2a infers Gowin SDPX9B BSRAM primitive outside cells_sim.v)",
+    "hcpu_codex_alu / hcpu_execute / hcpu_regfile / hcpu_dataram / hcpu_mmio / hcpu_top (large stateful & BSRAM modules pending hierarchical EQY partitioning)"
+  ]
+}

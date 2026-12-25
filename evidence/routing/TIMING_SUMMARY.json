@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-24T15:41:20.149355+00:00",
+  "timing_json": "evidence/ret/after/fpga_build/timing.json",
+  "timing_json_sha256": "44a31863e0dfe5e00421201f05a9f185f56acd771cb2a5f333075e255734fff7",
+  "timing_log_sha256": "641f91065a72e5434ae1600a18d02493d33e048659f65e1aaf929cf2d0b0ed17",
+  "cst_sha256": "eaa86f79a1fc2e41ace6f65c0e4b70a82b5415514e0893f5a84534e90776623c",
+  "analysis": {
+    "target_mhz": 27.0,
+    "target_period_ns": 37.037,
+    "clock_domains": [
+      {
+        "clock": "u_core.clk_27m",
+        "achieved_mhz": 30.8309,
+        "constraint_mhz": 27.0,
+        "period_achieved_ns": 32.435,
+        "period_target_ns": 37.037,
+        "setup_slack_ns": 4.602,
+        "meets_target": true
+      }
+    ],
+    "clock_domain_count": 1,
+    "cdc_crossings_detected": 0,
+    "critical_paths_count": 1,
+    "worst_recomputed_delay_ns": 32.435,
+    "worst_recomputed_fmax_mhz": 30.83,
+    "top_paths": [
+      {
+        "index": 0,
+        "from": "posedge u_core.clk_27m",
+        "to": "posedge u_core.clk_27m",
+        "segments": 95,
+        "total_delay_ns": 32.435,
+        "logic_delay_ns": 15.305,
+        "routing_delay_ns": 17.095,
+        "recomputed_fmax_mhz": 30.83,
+        "setup_slack_ns": 4.602,
+        "meets_27mhz": true
+      }
+    ],
+    "timing_closure_pass": true
+  },
+  "log_info": {
+    "utilization": {
+      "VCC": {
+        "used": 1,
+        "avail": 1,
+        "pct": 100
+      },
+      "IOB": {
+        "used": 11,
+        "avail": 66,
+        "pct": 16
+      },
+      "LUT4": {
+        "used": 15885,
+        "avail": 20736,
+        "pct": 76
+      },
+      "IOLOGICI": {
+        "used": 0,
+        "avail": 384,
+        "pct": 0
+      },
+      "IOLOGICO": {
+        "used": 0,
+        "avail": 384,
+        "pct": 0
+      },
+      "MUX2_LUT5": {
+        "used": 1980,
+        "avail": 10368,
+        "pct": 19
+      },
+      "MUX2_LUT6": {
+        "used": 285,
+        "avail": 5184,
+        "pct": 5
+      },
+      "MUX2_LUT7": {
+        "used": 119,
+        "avail": 2592,
+        "pct": 4
+      },
+      "MUX2_LUT8": {
+        "used": 30,
+        "avail": 2592,
+        "pct": 1
+      },
+      "ALU": {
+        "used": 2062,
+        "avail": 15552,
+        "pct": 13
+      },
+      "GND": {
+        "used": 1,
+        "avail": 1,
+        "pct": 100
+      },
+      "DFF": {
+        "used": 5129,
+        "avail": 15552,
+        "pct": 32
+      },
+      "RAM16SDP4": {
+        "used": 6,
+        "avail": 648,
+        "pct": 0
+      },
+      "BSRAM": {
+        "used": 18,
+        "avail": 46,
+        "pct": 39
+      },
+      "ALU54D": {
+        "used": 0,
+        "avail": 24,
+        "pct": 0
+      },
+      "MULTADDALU18X18": {
+        "used": 0,
+        "avail": 24,
+        "pct": 0
+      },
+      "MULTALU18X18": {
+        "used": 0,
+        "avail": 24,
+        "pct": 0
+      },
+      "MULTALU36X18": {
+        "used": 0,
+        "avail": 24,
+        "pct": 0
+      },
+      "MULT36X36": {
+        "used": 0,
+        "avail": 12,
+        "pct": 0
+      },
+      "MULT18X18": {
+        "used": 0,
+        "avail": 48,
+        "pct": 0
+      },
+      "MULT9X9": {
+        "used": 0,
+        "avail": 96,
+        "pct": 0
+      },
+      "PADD18": {
+        "used": 0,
+        "avail": 48,
+        "pct": 0
+      },
+      "PADD9": {
+        "used": 0,
+        "avail": 96,
+        "pct": 0
+      },
+      "GSR": {
+        "used": 1,
+        "avail": 1,
+        "pct": 100
+      },
+      "OSC": {
+        "used": 0,
+        "avail": 1,
+        "pct": 0
+      },
+      "rPLL": {
+        "used": 0,
+        "avail": 2,
+        "pct": 0
+      },
+      "GW_JTAG": {
+        "used": 0,
+        "avail": 1,
+        "pct": 0
+      },
+      "BUFG": {
+        "used": 1,
+        "avail": 24,
+        "pct": 4
+      },
+      "DQCE": {
+        "used": 0,
+        "avail": 24,
+        "pct": 0
+      },
+      "DCS": {
+        "used": 0,
+        "avail": 8,
+        "pct": 0
+      },
+      "DHCEN": {
+        "used": 0,
+        "avail": 24,
+        "pct": 0
+      },
+      "CLKDIV": {
+        "used": 0,
+        "avail": 8,
+        "pct": 0
+      },
+      "CLKDIV2": {
+        "used": 0,
+        "avail": 16,
+        "pct": 0
+      }
+    },
+    "log_clock": "u_core.clk_27m",
+    "log_fmax_mhz": 30.83,
+    "log_verdict": "PASS",
+    "log_target_mhz": 27.0
+  },
+  "log_json_consistent": true,
+  "negative_control": {
+    "description": "Negative Control: inject +10 ns delay (Fmax=22 MHz < 27 MHz) MUST fail setup check",
+    "pass": true,
+    "mutated_fmax_mhz": 23.57,
+    "mutated_closure_pass": false
+  },
+  "status": "FORMALLY_VERIFIED_PARTIAL"
+}

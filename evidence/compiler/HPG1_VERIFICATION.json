@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-24T20:30:56.851654+00:00",
+  "status": "FORMALLY_VERIFIED_PARTIAL",
+  "scientific_class": "VF (Z3 QF_BV + Lean 3.51.1 Hpg1Container.lean) + CC (16/16 containers & 5/5 NCs)",
+  "source_hashes": {
+    "rtl/scripts/build_container.py": "e48b048780e3e612026eb5a0c16b47a1156359f8d76c80acdd8c297ca03808c9",
+    "rtl/hcpu_sdio.v": "2d51149fa4ae369bd258f658f1f2035b6eb0ae0067bb2087eec69afa6557f851",
+    "formal/hpg1/Hpg1Container.lean": "88a34f4214d4c298f220b2baf87c51c5505963c21b337e38af6c1b3c5b22f278"
+  },
+  "z3_checks": [
+    {
+      "id": "HPG1-Z3-CSUM-TAMPER",
+      "description": "Single-word 32-bit payload/header corruption ALWAYS changes CHECKSUM32 (all 2^128 tuples)",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "HPG1-Z3-RELOC-NO-CARRY",
+      "description": "Under 12-bit imm guard, whole-word relocation preserves [31:12] (op/dst/s1/s2) & exact [11:0]",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "HPG1-Z3-SEXT12-RANGE",
+      "description": "_sext12(imm) matches hardware 20-bit sign_extend across all 4,096 values in [-2048, +2047]",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "HPG1-Z3-BITMAP-256",
+      "description": "4-B' bitmap forbids ERET/PUSH/POP/HALT_ERR and allows all 28 Hijaiyyah letters (0xE0..0xFB)",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "HPG1-Z3-CALL-DEPTH",
+      "description": "4-B' OVERLAY_MAX_CALL_DEPTH=28 guarantees >= 4 supervisor trap slots on 32-entry RA_STACK",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "HPG1-NC1-RELOC-CARRY",
+      "description": "Negative Control: without 12-bit imm guard, relocation corrupts S2 register field (SAT)",
+      "expected": "sat",
+      "result": "sat",
+      "pass": true,
+      "is_negative_control": true
+    }
+  ],
+  "concrete_negative_controls": [
+    {
+      "id": "HPG1-NC2-CSUM-BITFLIP",
+      "description": "1-bit flip in container payload MUST be rejected by CHECKSUM32",
+      "pass": true,
+      "observed_reason": "CHECKSUM32"
+    },
+    {
+      "id": "HPG1-NC3-FORBIDDEN-OPCODES",
+      "description": "Re-sealed containers with ERET (0x08) or PUSH (0x32) MUST be rejected by 4-B' V1",
+      "pass": true,
+      "observed_reason": "ERET->unverified: dynamic control transfer ERET at word 0; PUSH->invalid: forbidden opcode PUSH at word 0"
+    },
+    {
+      "id": "HPG1-NC4-WORD-SWAP-SHA256",
+      "description": "Commutative word-swap evades additive CHECKSUM32 (proven) and MUST be caught by SHA256_WORD_ORDER",
+      "pass": true,
+      "observed_reason": "raw_csum=loaded; sha256=SHA256_WORD_ORDER"
+    },
+    {
+      "id": "HPG1-NC5-CFG-V1-V2",
+      "description": "Out-of-bounds JMP target (V1) and RET at depth 0 (V2) MUST be rejected",
+      "pass": true,
+      "observed_reason": "OOB_JMP->invalid: absolute target 0x9ff at word 0 outside program; RET0->invalid: RET reachable at call depth 0 at word 0"
+    }
+  ],
+  "prescan_cross_layer_parity": {
+    "software_allowed_count": 80,
+    "hardware_sdio_allowed_count": 81,
+    "exact_agreement_out_of_256": 253,
+    "allowed_in_build_container_only": [
+      "0x01"
+    ],
+    "allowed_in_hcpu_sdio_only": [
+      "0x32",
+      "0x33"
+    ],
+    "audit_note": "Transparently documented policy delta: build_container.py permits HALT (0x01) for clean overlay termination and forbids PUSH/POP (0x32/0x33), whereas rtl/hcpu_sdio.v Alternative A3 flags HALT (0x01) and permits PUSH/POP (0x32/0x33). All other 253/256 opcode bytes match exactly."
+  }
+}

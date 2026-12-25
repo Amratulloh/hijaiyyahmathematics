@@ -73,7 +73,7 @@ Each module has a **Workbench** and a **3D Guide** (F1). **Tour all 17** walks t
 
 [Proofs, assumptions and reproduction steps](formal/README.md) · [Recorded checks](formal/evidence.json)
 
-The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The arithmetic model uses 32-bit words. Hardware checks cover 11 opcodes in a decode/execute fixture before and after Gowin mapping. Full compiler and physical FPGA equivalence remain open.
+The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The arithmetic model uses 32-bit words. Hardware proofs cover individual instructions and selected modules, not the complete processor. Full compiler and physical FPGA equivalence remain open; the [open obligations](evidence/end_to_end/OPEN_OBLIGATIONS.md) are listed.
 
 | Layer | Evidence | Status |
 | --- | --- | :---: |
@@ -82,12 +82,22 @@ The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The
 | Arithmetic compiler model | Lean 3: expression trees of constants, addition and subtraction, with a PRINT trace | ![proved](https://img.shields.io/badge/-proved-3ee08a?style=flat-square) |
 | Literal emitter | Z3 over all 32-bit inputs on seven emitter paths | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
 | Individual compilations | Independent parser, evaluator, HVM and optional RTL comparisons | ![per program](https://img.shields.io/badge/-per_program-e4b23a?style=flat-square) |
+| H-ISA assembler | Z3 over all 32-bit instruction words, plus 134,322 round trips through the Python assembler ([report](evidence/assembler/ASSEMBLER_PROOF_REPORT.md)) | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
 | RTL and synthesis | Two SAT obligations for 11 opcodes on a constrained two-stage datapath | ![checked](https://img.shields.io/badge/-checked-3ee08a?style=flat-square) |
+| Single instructions in RTL | Bounded proof for all 84 opcodes implemented in hardware, through decode and execute, with symbolic operands and without stalls or flushes ([report](evidence/hcpu/OPCODE_VERIFICATION_REPORT.md)) | ![bounded proof](https://img.shields.io/badge/-bounded_proof-3ee08a?style=flat-square) |
+| Pipeline | Induction proofs for forwarding, hazard control and the coupled fetch and trap units ([report](evidence/hcpu/PIPELINE_PROOF_REPORT.md)). **No proof** of the complete pipeline | ![partial](https://img.shields.io/badge/-partial-e4b23a?style=flat-square) |
+| Synthesized netlist | RTL equivalent to the Gowin-mapped netlist for 19 of the 21 modules tried ([report](evidence/synthesis/EQUIVALENCE_REPORT.md)). `hcpu_mul`, `hcpu_mmio`, `hcpu_execute`, `hcpu_memory`, `hcpu_codex_alu`, `hcpu_regfile`, `hcpu_dataram` and the complete `hcpu_top` remain open | ![partial](https://img.shields.io/badge/-partial-e4b23a?style=flat-square) |
 | `RET` (`0x2F`) / `CALL` (`0x2E`) fault squash | Lean 3 (`P1`–`P10`), SymbiYosys k-induction & BMC + negative control, `10,000` SW / `1,000` RTL differential, and `73/73` physical Tang Nano 20K runs ([`HCPU-RET-Verification-Evidence.zip`](evidence/ret/HCPU-RET-Verification-Evidence.zip)) | ![verified](https://img.shields.io/badge/-scoped_verified-3ee08a?style=flat-square) |
-| Full compiler | Tested: evaluator, HVM, RTL simulation and board gave the same output for 19 LISAN programs ([results](bahasa-hijaiyyah/hasil/data/programs.csv)). **No proof** for the whole language | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
-| Routed design | Static timing after routing: 30.83 MHz for a 27 MHz target ([report](evidence/ret/RET_FPGA_REPORT.md)). **No equivalence proof** between the RTL and the routed design | ![timing](https://img.shields.io/badge/-timing_met,_not_proved-e4b23a?style=flat-square) |
-| Bitstream | Identified by SHA-256: `087e3023…` before the `RET` fix, `b1d257dc…` after it ([report](evidence/ret/RET_FPGA_REPORT.md)). **No equivalence proof** between the design and the bitstream | ![open](https://img.shields.io/badge/-open-8a99a6?style=flat-square) |
-| Physical board | Tang Nano 20K: 19 LISAN programs matched on the bitstream before the `RET` fix; 73 of 73 runs of 10 test cases matched on the one after it. Tests cover only these programs | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
+| Full compiler | Tested: evaluator, HVM, RTL simulation and board gave the same output for 19 LISAN programs ([results](bahasa-hijaiyyah/hasil/data/programs.csv)). Z3 checks cover literals, memory regions, arithmetic, comparisons and the branches of `if`, `while` and `for`, and 16 compiled programs were validated one by one ([report](evidence/compiler/FULL_COMPILER_REPORT.md)). **No proof** for the whole language | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
+| HPG1 container | Z3 and Lean 3: any change to one word changes the checksum, and relocation leaves opcode and register fields intact ([report](evidence/compiler/HPG1_VERIFICATION_REPORT.md)). The additive checksum does not detect swapped words; SHA-256 does. The builder and the SD-card pre-scan in `rtl/hcpu_sdio.v` still disagree on 3 opcodes: `HALT`, `PUSH` and `POP` | ![partial](https://img.shields.io/badge/-partial-e4b23a?style=flat-square) |
+| Routed design | Static timing after routing: 30.83 MHz for a 27 MHz target ([report](evidence/ret/RET_FPGA_REPORT.md)). Equivalence was proved for one module, `hcpu_controller` ([report](evidence/routing/ROUTED_EQUIVALENCE_REPORT.md)). **No equivalence proof** for the complete design | ![timing](https://img.shields.io/badge/-timing_met,_not_proved-e4b23a?style=flat-square) |
+| Bitstream | Identified by SHA-256: `087e3023…` before the `RET` fix, `b1d257dc…` after it ([report](evidence/ret/RET_FPGA_REPORT.md)). Synthesis of the full chip was repeated with an identical netlist ([report](evidence/bitstream/REPRODUCIBILITY_REPORT.md)). **No equivalence proof** between the design and the bitstream | ![open](https://img.shields.io/badge/-open-8a99a6?style=flat-square) |
+| Physical board | Tang Nano 20K: 19 LISAN programs matched on the bitstream before the `RET` fix; 73 of 73 runs of 10 test cases matched on the one after it. A later suite of 28 programs ran 14 of them on the board, 12 in H-ISA and 2 in LISAN, and all 14 matched; the other 14 were compared in software only ([report](evidence/physical_board/BOARD_REPORT.md)). Tests cover only these programs | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
+
+> [!NOTE]
+> The hardware proofs and the later board suite used the HCPU source **with** the `RET` fault fix. The files in [`rtl/`](rtl) still hold the version before that fix, so these hardware proofs do not apply to them unchanged.
+
+All 32 Lean files in [`formal/`](formal) pass in Lean 3.51.1 without `sorry` or `admit` ([results](evidence/end_to_end/LEAN_CHECK_RESULTS.json)).
 
 <details>
 <summary><b>What the Lean proofs do and do not cover</b></summary>
@@ -108,6 +118,7 @@ The Lean theorems cover the abstract models named above. They are not an extract
 | [`bahasa-hijaiyyah/`](bahasa-hijaiyyah) | LISAN examples, standard library and selected evidence |
 | [`rtl/`](rtl) | HCPU Verilog sources and Gowin FPGA top level |
 | [`formal/`](formal) | Lean 3 proofs, Z3 and Yosys checks, recorded evidence |
+| [`evidence/`](evidence) | Verification reports by layer: assembler, compiler, HCPU, synthesis, routing, bitstream and board |
 | [`evidence/ret/`](evidence/ret) | HCPU `RET` (`0x2F`) verification reports, checksums, and [`HCPU-RET-Verification-Evidence.zip`](evidence/ret/HCPU-RET-Verification-Evidence.zip) |
 | [`release/HL-18E-v1.0/`](release/HL-18E-v1.0) | Master Table release: manifest, certificate, seal and Ed25519 signature |
 | [`docs/`](docs) | Images |

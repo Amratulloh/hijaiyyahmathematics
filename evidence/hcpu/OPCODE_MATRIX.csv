@@ -1,0 +1,106 @@
+opcode_hex,mnemonic,rtl_implemented,family,status,proof_scope
+0x00,NOP,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x01,HALT,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla) + unbounded k-induction (formal/ret/ret_inductive_prove.sby)"
+0x03,MOV,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x04,MOVI,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x06,HNRM2,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x07,HDIST,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x08,ERET,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x09,SYSCALL,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x0A,FRD,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x0B,FWR,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x10,ADD,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x11,ADDI,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x12,SUB,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x14,MUL,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x20,CMP,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x21,CMPI,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x22,JMP,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x23,JEQ,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x24,JNE,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x29,JGD,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x2A,JNGD,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x2B,JGP,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x2C,JGF,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x2D,JNP,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x2E,CALL,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla) + unbounded k-induction (formal/ret/ret_inductive_prove.sby)"
+0x2F,RET,True,Compare_Branch_ControlFlow,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla) + unbounded k-induction (formal/ret/ret_inductive_prove.sby)"
+0x30,LOAD,True,Memory_Stack_IO_HaltErr,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x31,STORE,True,Memory_Stack_IO_HaltErr,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x32,PUSH,True,Memory_Stack_IO_HaltErr,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x33,POP,True,Memory_Stack_IO_HaltErr,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x40,HLOAD,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x42,HCADD,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x43,CSUB,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x44,CGET,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x45,CSET,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x46,CMOV,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x47,CZERO,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x48,CEQ,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x49,CDOT,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x4A,VNORM,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x4B,VDIST,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x4C,CRHO,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x4D,CU,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x4E,CTHETA,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x4F,CMOD4,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x50,HPACK,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x51,HCRC,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x52,HDOT,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x55,HEXMT,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x56,HDCMP,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x57,HSER,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x58,HDES,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x59,VSCL,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x60,HGRD,True,Codex_Guard_HISAB,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0x68,HCHK,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x70,CHASH,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x72,CSIGN,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x80,HPROJ,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x88,VPROJ_T,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x89,VPROJ_N,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x8A,VPROJ_K,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0x8B,VPROJ_Q,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0xA0,PRINT,True,Memory_Stack_IO_HaltErr,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xA1,PRINTH,False,Software_Only_Not_In_RTL,NOT_IN_RTL,Software-only (HVM / deferred per cosmictera-build/OFF.md)
+0xA2,EMITS,True,Memory_Stack_IO_HaltErr,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB0,AND,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB1,OR,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB2,XOR,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB3,NOT,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB4,SHL,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB5,SHR,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB6,ANDI,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB7,ORI,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB8,XORI,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xB9,SHLI,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xBA,SHRI,True,System_Arithmetic_Bitwise_Shift,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE0,L_ALIF,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE1,L_BA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE2,L_TA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE3,L_TSA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE4,L_JIM,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE5,L_HA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE6,L_KHA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE7,L_DAL,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE8,L_DZAL,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xE9,L_RA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xEA,L_ZAY,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xEB,L_SIN,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xEC,L_SYIN,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xED,L_SHAD,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xEE,L_DHAD,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xEF,L_THA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF0,L_ZHA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF1,L_AIN,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF2,L_GHAIN,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF3,L_FA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF4,L_QAF,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF5,L_KAF,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF6,L_LAM,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF7,L_MIM,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF8,L_NUN,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xF9,L_WAW,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xFA,L_HAA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xFB,L_YA,True,Native_28_Hijaiyyah_Letters,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"
+0xFF,HALT_ERR,True,Memory_Stack_IO_HaltErr,BOUNDED_PROOF,"2-stage decode+execute symbolic BMC (depth 5, Bitwuzla)"

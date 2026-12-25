@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "phase": "P3",
+  "generated_utc": "2026-12-24T15:21:52.375106+00:00",
+  "status": "FORMALLY_VERIFIED",
+  "z3_theorems": {
+    "T1_decode_encode_roundtrip": {
+      "expected": "unsat",
+      "actual": "unsat",
+      "pass": true
+    },
+    "T2_encode_decode_roundtrip": {
+      "expected": "unsat",
+      "actual": "unsat",
+      "pass": true
+    },
+    "T3_opcode_separation": {
+      "expected": "unsat",
+      "actual": "unsat",
+      "pass": true
+    },
+    "T4_pc_relative_relocation_invariance": {
+      "expected": "unsat",
+      "actual": "unsat",
+      "pass": true
+    },
+    "T5_sign_vs_zero_extend_boundary": {
+      "expected": "unsat",
+      "actual": "unsat",
+      "pass": true
+    },
+    "NC_Z3_broken_11bit_imm_mask_must_be_sat": {
+      "expected": "sat",
+      "actual": "sat",
+      "pass": true
+    }
+  },
+  "assembler_exhaustive": {
+    "total_enum_opcodes_discovered": 105,
+    "rtl_implemented_opcodes_discovered": 84,
+    "rtl_pkg_opcodes_discovered": 84,
+    "pkg_parity_mismatches": [],
+    "total_encoding_roundtrips_checked": 134322,
+    "arabic_letter_aliases_verified": 28,
+    "relocation_bases_verified": 3,
+    "negative_controls": {
+      "reject_R16": true,
+      "reject_R17": true,
+      "reject_H16": true,
+      "reject_imm_4096": true,
+      "reject_imm_neg_2049": true,
+      "reject_unknown_mnemonic": true,
+      "reject_wrong_arity_too_few": true,
+      "reject_wrong_arity_too_many": true
+    },
+    "all_negative_controls_passed": true
+  },
+  "lean_files": [
+    "formal/assembler/Encoding.lean",
+    "formal/assembler/Decoding.lean",
+    "formal/assembler/RoundTrip.lean",
+    "formal/assembler/Relocation.lean"
+  ]
+}
