@@ -1,4 +1,4 @@
-"""Reproduce the Jim and Kha example in docs/FROM_LETTERS_TO_HYBIT.md.
+"""Reproduce the Jim and Kha example in README.md.
 
     python docs/examples/jim_kha.py          # stages 1 to 4, standard Python only
     python docs/examples/jim_kha.py --rtl    # also simulate the HCPU (Icarus Verilog)
