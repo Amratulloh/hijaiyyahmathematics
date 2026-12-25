@@ -151,7 +151,10 @@ The path to hardware is `H-ISA → HVM / HCPU` and `RTL → FPGA`. With `--rtl`,
 | H-ISA | Instruction set for scalar and Codex operations | [`hisa/`](../src/hijaiyyah/hisa) |
 | HVM | Virtual machine for executing programs | [`vm/`](../src/hijaiyyah/vm) |
 | HCPU | Processor architecture with a Codex arithmetic unit | [`rtl/`](../rtl) |
-| HIJRAH, CosmicTera, Ka’bah, NUI, HCI | Described on the [website](https://www.hijaiyyahmathematic.tech/#purpose) | Not included |
+| HPG1 | Program container with a checksum and relocation checks | [`build_container.py`](../rtl/scripts/build_container.py), [report](../evidence/compiler/HPG1_VERIFICATION_REPORT.md) |
+| HM28 | Reference table of the 28 letters, sealed by checksum and digital signature | [`data/`](../data), [release](../release/HL-18E-v1.0) |
+| Tang Nano 20K | FPGA board for physical tests: 73 return-behaviour runs and 14 programs matched | [`RET` report](../evidence/ret/RET_FPGA_REPORT.md), [board report](../evidence/physical_board/BOARD_REPORT.md) |
+| NUI, HCI | Described on the [website](https://www.hijaiyyahmathematic.tech/#purpose) | Not included |
 
 ## What must still be demonstrated
 
