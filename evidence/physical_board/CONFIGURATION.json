@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "phase": "P2",
-  "generated_utc": "2026-12-24T15:30:32.940484+00:00",
+  "generated_utc": "2026-12-25T06:53:37.359664+00:00",
   "target_board": "Sipeed Tang Nano 20K (GW2AR-LV18QN88C8/I7)",
   "programming_mode": "volatile SRAM only (-m); flash never written",
   "bitstream_path": "evidence/ret/after/fpga_build/loader_ret_fixed.fs",

@@ -166,7 +166,7 @@ The path to hardware is `H-ISA → HVM / HCPU` and `RTL → FPGA`. With `--rtl`,
 | Test on the Tang Nano 20K | Result | Links |
 | --- | --- | --- |
 | Return behaviour of the processor (`RET`, `CALL`) | 73 of 73 runs matched, 10 test cases | [Report](evidence/ret/RET_FPGA_REPORT.md), [archive](evidence/ret/HCPU-RET-Verification-Evidence.zip) |
-| H-ISA and LISAN programs, including one that uses all 28 letters | 14 of 14 programs matched | [Report](evidence/physical_board/BOARD_REPORT.md), [results](evidence/physical_board/RESULTS.json) |
+| 12 H-ISA programs and all 16 LISAN examples, two of them using all 28 letters | 28 of 28 programs matched | [Report](evidence/physical_board/BOARD_REPORT.md), [results](evidence/physical_board/RESULTS.json) |
 | LISAN programs on the earlier bitstream | 19 of 19 programs matched | [Results](bahasa-hijaiyyah/hasil/data/programs.csv) |
 
 | | Links |
@@ -187,7 +187,7 @@ The path to hardware is `H-ISA → HVM / HCPU` and `RTL → FPGA`. With `--rtl`,
 | HCPU | Processor architecture with a Codex arithmetic unit | [`rtl/`](rtl) |
 | HPG1 | Program container with a checksum and relocation checks | [`build_container.py`](rtl/scripts/build_container.py), [report](evidence/compiler/HPG1_VERIFICATION_REPORT.md) |
 | HM28 | Reference table of the 28 letters, sealed by checksum and digital signature | [`data/`](data), [release](release/HL-18E-v1.0) |
-| Tang Nano 20K | FPGA board for physical tests: 73 return-behaviour runs and 14 programs matched | [`RET` report](evidence/ret/RET_FPGA_REPORT.md), [board report](evidence/physical_board/BOARD_REPORT.md) |
+| Tang Nano 20K | FPGA board for physical tests: 73 return-behaviour runs and 28 programs matched | [`RET` report](evidence/ret/RET_FPGA_REPORT.md), [board report](evidence/physical_board/BOARD_REPORT.md) |
 | NUI, HCI | Described on the [website](https://www.hijaiyyahmathematic.tech/#purpose) | Not included |
 
 ### What must still be demonstrated
@@ -262,7 +262,7 @@ The LISAN IDE includes a **Compiler & FPGA** panel. Verification is partial. The
 | HPG1 container | Z3 and Lean 3: any change to one word changes the checksum, and relocation leaves opcode and register fields intact ([report](evidence/compiler/HPG1_VERIFICATION_REPORT.md)). The additive checksum does not detect swapped words; SHA-256 does. The builder and the SD-card pre-scan in `rtl/hcpu_sdio.v` still disagree on 3 opcodes: `HALT`, `PUSH` and `POP` | ![partial](https://img.shields.io/badge/-partial-e4b23a?style=flat-square) |
 | Routed design | Static timing after routing: 30.83 MHz for a 27 MHz target ([report](evidence/ret/RET_FPGA_REPORT.md)). Equivalence was proved for one module, `hcpu_controller` ([report](evidence/routing/ROUTED_EQUIVALENCE_REPORT.md)). **No equivalence proof** for the complete design | ![timing](https://img.shields.io/badge/-timing_met,_not_proved-e4b23a?style=flat-square) |
 | Bitstream | Identified by SHA-256: `087e3023…` before the `RET` fix, `b1d257dc…` after it ([report](evidence/ret/RET_FPGA_REPORT.md)). Synthesis of the full chip was repeated with an identical netlist ([report](evidence/bitstream/REPRODUCIBILITY_REPORT.md)). **No equivalence proof** between the design and the bitstream | ![open](https://img.shields.io/badge/-open-8a99a6?style=flat-square) |
-| Physical board | Tang Nano 20K: 19 LISAN programs matched on the bitstream before the `RET` fix; 73 of 73 runs of 10 test cases matched on the one after it. A later suite of 28 programs ran 14 of them on the board, 12 in H-ISA and 2 in LISAN, and all 14 matched; the other 14 were compared in software only ([report](evidence/physical_board/BOARD_REPORT.md)). Tests cover only these programs | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
+| Physical board | Tang Nano 20K: 19 LISAN programs matched on the bitstream before the `RET` fix; 73 of 73 runs of 10 test cases matched on the one after it. A later suite ran 28 programs on the corrected bitstream, 12 in H-ISA and all 16 LISAN examples, and all 28 matched byte for byte, which makes 101 recorded runs with the fix ([report](evidence/physical_board/BOARD_REPORT.md)). Tests cover only these programs | ![tested](https://img.shields.io/badge/-tested,_not_proved-e4b23a?style=flat-square) |
 
 > [!NOTE]
 > The hardware proofs and the later board suite used the HCPU source **with** the `RET` fault fix. The files in [`rtl/`](rtl) still hold the version before that fix, so these hardware proofs do not apply to them unchanged.

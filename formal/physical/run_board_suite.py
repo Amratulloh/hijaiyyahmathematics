@@ -146,7 +146,13 @@ def detect_board() -> dict[str, Any]:
     }
 
 
-def run_on_board_uart(words: list[int], port_name: str, bitstream: Path) -> tuple[bytes, float, float]:
+def run_on_board_uart(
+    words: list[int],
+    port_name: str,
+    bitstream: Path,
+    rx_input: list[int] | None = None,
+    timeout_s: float = 12.0,
+) -> tuple[bytes, float, float]:
     """Load SRAM (-m, volatile only), stream program words via loader protocol, read UART."""
     import serial
 
@@ -162,19 +168,28 @@ def run_on_board_uart(words: list[int], port_name: str, bitstream: Path) -> tupl
         check=True,
     )
     _ = p
-    time.sleep(0.35)
+    time.sleep(0.30)
     t_load1 = time.monotonic()
 
-    payload = len(words).to_bytes(4, "big") + b"".join(w.to_bytes(4, "big") for w in words)
+    payload = len(words).to_bytes(4, "big") + b"".join((w & 0xFFFFFFFF).to_bytes(4, "big") for w in words)
     t_exec0 = time.monotonic()
-    with serial.Serial(port_name, 115200, timeout=0.2) as ser:
+    with serial.Serial(port_name, 115200, timeout=0.25, write_timeout=2.0) as ser:
         ser.reset_input_buffer()
-        ser.write(payload)
-        ser.flush()
+        # Pace in 16-byte chunks so the 1-byte UART RX register never overruns on large LISAN binaries
+        for i in range(0, len(payload), 16):
+            ser.write(payload[i : i + 16])
+            ser.flush()
+            time.sleep(0.003)
+        if rx_input:
+            time.sleep(0.05)
+            for b in rx_input:
+                ser.write(bytes([b & 0xFF]))
+                ser.flush()
+                time.sleep(0.005)
         buf = bytearray()
-        deadline = time.monotonic() + 6.0
+        deadline = time.monotonic() + timeout_s
         while time.monotonic() < deadline:
-            chunk = ser.read(256)
+            chunk = ser.read(512)
             if chunk:
                 buf.extend(chunk)
                 if b"CYCLES=" in buf and buf.endswith(b"\n"):
@@ -234,8 +249,9 @@ def main() -> int:
         cmp["sram_load_sec"] = upload_s
         cmp["uart_exec_sec"] = exec_s
         rows.append(cmp)
+        print(f"  [P2] {cid:28s} | agree={cmp['all_engines_agree']} | engines={','.join(outputs.keys())} | load={upload_s}s exec={exec_s}s", flush=True)
 
-    # Also verify all 16 LISAN examples (Evaluator == HVM == HPG1 container checks via run_full_chain)
+    # Also verify all 16 LISAN examples (Evaluator == HVM == HPG1 + Live Physical Tang Nano 20K)
     lisan_examples = sorted((REPO_ROOT / "bahasa-hijaiyyah" / "examples").glob("*.hij"))
     for ex in lisan_examples:
         src = ex.read_text("utf-8")
@@ -248,8 +264,14 @@ def main() -> int:
             "hvm": hvm_bytes,
         }
         upload_s = exec_s = None
-        if args.live_board and board_probe["detected"] and ex.name in ("01_hello_world.hij", "16_minsky_universal.hij"):
-            raw_b, upload_s, exec_s = run_on_board_uart(list(res.compiled.words_base64), args.port, args.bitstream)
+        if args.live_board and board_probe["detected"]:
+            raw_b, upload_s, exec_s = run_on_board_uart(
+                list(res.compiled.words_base64),
+                args.port,
+                args.bitstream,
+                rx_input=rx,
+                timeout_s=12.0,
+            )
             outputs_lisan["physical_board"] = raw_b
         cmp = CT.compare_observables(
             program_id=f"LISAN_{ex.stem}",
@@ -264,6 +286,7 @@ def main() -> int:
         if not cmp["hpg1_ok"]:
             cmp["all_engines_agree"] = False
         rows.append(cmp)
+        print(f"  [P2] {cmp['program_id']:28s} | agree={cmp['all_engines_agree']} | engines={','.join(outputs_lisan.keys())} | load={upload_s}s exec={exec_s}s", flush=True)
 
     total = len(rows)
     passed = sum(1 for r in rows if r["all_engines_agree"])
