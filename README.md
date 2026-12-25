@@ -69,6 +69,8 @@ Each module has a **Workbench** and a **3D Guide** (F1). **Tour all 17** walks t
 
 <sub>Illustration of Figure IV.2 in <i>Hijaiyyah Mathematics, Volume I</i>. It maps the whole project; it is not a photograph of a device or a test result. Some components shown, such as Ka’bah, Jamrah, Hijrah and Portal 8888, are not part of this repository. For what has been checked here, see <a href="#verification-status">Verification status</a>.</sub>
 
+**From letterforms to Hybit computing.** [This guide](docs/FROM_LETTERS_TO_HYBIT.md) follows two letters, Jim and Kha, through shape, math, Hybit, program and hardware. Each stage links to its code, evidence and test results.
+
 ## Verification status
 
 [Proofs, assumptions and reproduction steps](formal/README.md) · [Recorded checks](formal/evidence.json)
@@ -121,7 +123,7 @@ The Lean theorems cover the abstract models named above. They are not an extract
 | [`evidence/`](evidence) | Verification reports by layer: assembler, compiler, HCPU, synthesis, routing, bitstream and board |
 | [`evidence/ret/`](evidence/ret) | HCPU `RET` (`0x2F`) verification reports, checksums, and [`HCPU-RET-Verification-Evidence.zip`](evidence/ret/HCPU-RET-Verification-Evidence.zip) |
 | [`release/HL-18E-v1.0/`](release/HL-18E-v1.0) | Master Table release: manifest, certificate, seal and Ed25519 signature |
-| [`docs/`](docs) | Images |
+| [`docs/`](docs) | Technical guide, runnable example and images |
 
 ## Credits
 
