@@ -1,13 +1,27 @@
 {
-  "generated_utc": "2026-12-24T19:39:18.927227+00:00",
-  "trusted_primitives_model": "+/gowin/cells_sim.v (Yosys documented Gowin GW2A cell library)",
+  "generated_utc": "2026-12-25T10:57:30.465063+00:00",
+  "trusted_primitives_model": "+/gowin/cells_sim.v (Yosys documented Gowin GW2A cell library incl. ALU, MUX2_LUT5..8, IBUF, OBUF, DFF*)",
+  "flag_scope_boundary": "Constrained GW2A track uses `synth_gowin -nodsp -noiopads -noalu -nowidelut` (NOT the production board netlist). Production track uses exact Makefile flag `synth_gowin -nodsp` (including ALU carry chains, MUX2_LUT5..8 wide-LUTs, and IBUF/OBUF).",
+  "summary_counts": {
+    "total_modules": 24,
+    "generic_synth_verified": 21,
+    "gw2a_constrained_verified": 21,
+    "gw2a_prod_nodsp_verified": 19
+  },
   "engines": [
     "yosys_equiv_induct",
     "abc_fraig_cec",
     "abc_dsec",
-    "abc_dsec_post_reset"
+    "abc_dsec_aig",
+    "abc_dsec_post_reset",
+    "prod_nodsp_cec",
+    "prod_nodsp_dsec",
+    "prod_nodsp_dsec_rst"
   ],
-  "algebraic_multiplier_proof": "formal/synthesis/MulShiftAdd.lean (Lean 3.51.1 live-verified: shift_add_eq_mul_mod & hcpu_mul_32_exact, 0 sorry)",
+  "algebraic_hardware_proofs": [
+    "formal/synthesis/MulShiftAdd.lean (Lean 3.51.1 live-verified: shift_add_eq_mul_mod & hcpu_mul_32_exact, 5 thms, 0 sorry)",
+    "formal/synthesis/CodexAluExact.lean (Lean 3.51.1 live-verified: per-lane identities sq8_nibble_eq_mul, abs_diff_symm, hcadd_lane_carry_iff, 6 thms, 0 sorry; 14-lane adder tree and 14-cycle HDOT remain unproved)"
+  ],
   "negative_controls": {
     "nc1_yosys_equiv_sabotaged_controller": {
       "pass": true,
@@ -18,12 +32,90 @@
       "returncode": 0,
       "tail": [
         "tx_out_DFFP_Q_D_LUT4_F_I0_DFFCE_Q_CE_LUT4_F_I3_LUT3_F_I2_LUT4_I1.s3[4], tx_out_DFFP_Q_D_LUT4_F_I0_LUT4_I0_F_LUT4_F.s2[3], tx_out_DFFP_Q_D_LUT4_F_I0_LUT4_I0_I3_LUT4_F.s3[1], tx_out_DFFP_Q_D_LUT4_F_I0_LUT4_I0_I3_LUT4_F.s3[2] ...",
-        "Networks are NOT EQUIVALENT after simulation.   Time =     0.17 sec"
+        "Networks are NOT EQUIVALENT after simulation.   Time =     0.12 sec"
+      ]
+    },
+    "nc3a_abc_dsec_aig_sabotaged_regfile_gen": {
+      "pass": true,
+      "returncode": 0,
+      "duration_sec": 30.56,
+      "tail": [
+        "Cannot open file \"..\\..\\abc.rc\".",
+        "Networks are NOT EQUIVALENT after simulation.   Time =     0.79 sec"
+      ]
+    },
+    "nc3b_abc_dsec_aig_sabotaged_regfile_gw2a": {
+      "pass": true,
+      "returncode": 0,
+      "duration_sec": 56.8,
+      "tail": [
+        "Cannot open file \"..\\..\\abc.rc\".",
+        "Networks are NOT EQUIVALENT after simulation.   Time =     5.19 sec"
+      ]
+    },
+    "nc4_prod_nodsp_sabotaged_guard": {
+      "pass": true,
+      "returncode": 0,
+      "duration_sec": 4.75,
+      "tail": [
+        "Output g1_pass: Value in Network1 = 0. Value in Network2 = 1.",
+        "Input pattern:  vec[112]=0 vec[24]=0 vec[8]=0 vec[16]=0 vec[113]=1 vec[25]=0 vec[9]=0 vec[17]=0 vec[114]=0 vec[26]=0 vec[10]=0 vec[18]=0 vec[115]=0 vec[27]=0 vec[11]=0 vec[19]=0 vec[116]=0 vec[28]=0 vec[12]=0 vec[20]=0 vec[117]=0 vec[29]=0 vec[13]=0 vec[21]=0 vec[118]=0 vec[30]=0 vec[14]=0 vec[22]=0 vec[119]=0 vec[31]=0 vec[15]=0 vec[23]=0"
       ]
     },
     "all_pass": true
   },
   "unproven_entries": [
+    {
+      "module": "hcpu_font_rom",
+      "stage": "gw2a_prod_nodsp",
+      "status": "UNPROVEN",
+      "engine": "prod_nodsp_cec",
+      "tail": [
+        "Cannot open file \"..\\abc.rc\".",
+        "Cannot open file \"..\\..\\abc.rc\".",
+        "Networks have different number of latches.",
+        "Miter computation has failed."
+      ]
+    },
+    {
+      "module": "hcpu_layout_rom",
+      "stage": "gw2a_prod_nodsp",
+      "status": "UNPROVEN",
+      "engine": "prod_nodsp_cec",
+      "tail": [
+        "Cannot open file \"..\\abc.rc\".",
+        "Cannot open file \"..\\..\\abc.rc\".",
+        "Networks have different number of latches.",
+        "Miter computation has failed."
+      ]
+    },
+    {
+      "module": "hcpu_codex_alu",
+      "stage": "generic_synth",
+      "status": "TIMEOUT",
+      "engine": "abc_dsec_aig",
+      "tail": [
+        "TIMEOUT (45s)"
+      ]
+    },
+    {
+      "module": "hcpu_codex_alu",
+      "stage": "gw2a_mapped_constrained",
+      "status": "TIMEOUT",
+      "engine": "abc_dsec_aig",
+      "tail": [
+        "TIMEOUT (45s)"
+      ]
+    },
+    {
+      "module": "hcpu_codex_alu",
+      "stage": "gw2a_prod_nodsp",
+      "status": "TIMEOUT",
+      "engine": "prod_nodsp_dsec",
+      "tail": [
+        "TIMEOUT (45s)"
+      ]
+    },
     {
       "module": "hcpu_mul",
       "stage": "generic_synth",
@@ -39,7 +131,7 @@
     },
     {
       "module": "hcpu_mul",
-      "stage": "gw2a_mapped",
+      "stage": "gw2a_mapped_constrained",
       "status": "TIMEOUT",
       "engine": "yosys_equiv_induct",
       "tail": [
@@ -51,21 +143,30 @@
       ]
     },
     {
+      "module": "hcpu_mul",
+      "stage": "gw2a_prod_nodsp",
+      "status": "TIMEOUT",
+      "engine": "prod_nodsp_cec",
+      "tail": [
+        "TIMEOUT (45s)"
+      ]
+    },
+    {
       "module": "hcpu_mmio",
       "stage": "generic_synth",
       "status": "TIMEOUT",
       "engine": "yosys_equiv_induct",
       "tail": [
-        "ABC: + &nf ",
-        "ABC: + &put ",
-        "ABC: + write_blif <abc-temp-dir>/output.blif ",
+        "  70 cells in clk=\\clk, en=\\sd_sect_we, arst=!\\rst_n, srst={ }",
+        "  2 cells in clk=\\clk, en=\\sd_cmd_we, arst=!\\rst_n, srst={ }",
+        "  622 cells in clk=\\clk, en={ }, arst=!\\rst_n, srst={ }",
         "",
-        "14.22.178.2. Re-integrating ABC results."
+        "14.22.162.1. Executed ABC."
       ]
     },
     {
       "module": "hcpu_mmio",
-      "stage": "gw2a_mapped",
+      "stage": "gw2a_mapped_constrained",
       "status": "UNPROVEN",
       "engine": "yosys_equiv_induct",
       "tail": [
@@ -75,11 +176,24 @@
         "Top module:  \\equiv",
         "ERROR: Module `\\SDPX9B' referenced in module `\\equiv' in cell `\\u_sdio.sbuf.0.0_gate' is not part of the design."
       ]
+    },
+    {
+      "module": "hcpu_mmio",
+      "stage": "gw2a_prod_nodsp",
+      "status": "UNPROVEN",
+      "engine": "prod_nodsp_dsec",
+      "tail": [
+        "Cannot open file \"..\\abc.rc\".",
+        "Cannot open file \"..\\..\\abc.rc\".",
+        "Line 68345: Cannot find the model for subcircuit SDPX9B.",
+        "Reading network from file has failed."
+      ]
     }
   ],
   "remaining_unproved_top_modules": [
     "hcpu_mul (32x32 shift-add gate-level SAT timeout; algebraic exactness proved in Lean 3.51.1 MulShiftAdd.lean)",
-    "hcpu_memory (gw2a infers Gowin SDPX9B BSRAM primitive outside cells_sim.v)",
-    "hcpu_codex_alu / hcpu_execute / hcpu_regfile / hcpu_dataram / hcpu_mmio / hcpu_top (large stateful & BSRAM modules pending hierarchical EQY partitioning)"
+    "hcpu_codex_alu (gate-level SAT timeout; per-lane identities proved in CodexAluExact.lean, while 14-lane adder tree and 14-cycle HDOT remain unproved)",
+    "hcpu_memory / hcpu_dataram / hcpu_text_ram (gw2a infers Gowin SP/SDPX9B BSRAM primitives outside cells_sim.v)",
+    "hcpu_execute / hcpu_mmio / hcpu_sdio / hcpu_top (large composite & BSRAM modules pending hierarchical EQY partitioning)"
   ]
 }

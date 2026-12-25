@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T15:55:27.403363+00:00",
+  "generated_utc": "2026-12-25T11:04:41.118136+00:00",
   "status": "FORMALLY_VERIFIED_PARTIAL",
   "scoped_formal_pnr_proof": {
     "status": "FORMALLY_VERIFIED",
     "module": "hcpu_controller",
     "device": "GW2AR-LV18QN88C8/I7",
     "synth_json_sha256": "cca760592708c565e87516cced951ec75f0cc8f3dfd5d93de27dddc4f9d36ce0",
-    "route_json_sha256": "331382de53b1dee08b4224a148032bf05571373373aeb2c59180fa2b87e77652",
+    "route_json_sha256": "e7b0f3ce5340214ec2b5870284d1dc3234fd5f25bdfa4c45648d63e0d1143913",
     "structural_comparison": {
       "ports_match": true,
       "mapped_port_count": 16,
@@ -52,7 +52,7 @@
         "  Equivalence successfully proven!",
         "",
         "Warnings: 1 unique messages, 4 total",
-        "End of script. Logfile hash: 8ab11372df",
+        "End of script. Logfile hash: 7779c95c3e",
         "Yosys 0.72+34 (git sha1 f91aacab1, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
         "Time spent: 2% 14x opt_expr (0 sec), 2% 10x opt_merge (0 sec), ..."
       ]
@@ -64,6 +64,111 @@
       "pass": true
     }
   },
-  "full_chip_structural_check": null,
-  "archived_full_chip_note": "evidence/ret/after/fpga_build/ preserves loader_ret_fixed.fs, synth.log, timing.log, timing.json, pack.log, program.hex (synth.json/route.json were not archived in the historical RET run; full-chip structural check runs when supplied via --synth-json/--route-json)."
+  "full_chip_structural_check": {
+    "schema_version": "1.0",
+    "generated_utc": "2026-12-25T10:37:09.148943+00:00",
+    "classification": "STRUCTURAL_AND_TIMING_CHECK_NOT_FORMAL_EQUIVALENCE (DP / CC)",
+    "top_module": "hcpu_gowin_top",
+    "device": "GW2AR-LV18QN88C8/I7 (GW2A-18C)",
+    "synthesis_flags": "synth_gowin -nodsp (production Makefile flags)",
+    "synth_json_sha256": "66aabc60c6b639ccfcd05df12058abbf49605eff35abbcaed6911aba21054f15",
+    "route_json_sha256": "16c5ed08d2158083d88a6fdc726ae518c4dc03665efe4bc685e0786d57521b72",
+    "timing_json_sha256": "a08103517c6b6222ea771dafc61e82df523afd88344c67f90d7d517eae8192da",
+    "nextpnr_checksums": [
+      "0x5d03fdb3",
+      "0x9f6cb559",
+      "0x3cbce90b"
+    ],
+    "timing": {
+      "clock": "u_core.clk_27m",
+      "achieved_mhz": 31.47,
+      "verdict": "PASS",
+      "target_mhz": 27.0,
+      "recomputed_worst_delay_ns": 31.78
+    },
+    "structural_comparison": {
+      "ports_match": true,
+      "mapped_port_count": 8,
+      "routed_port_count": 8,
+      "mapped_lut_count": 13775,
+      "routed_lut_count": 17773,
+      "shared_luts_checked": 13775,
+      "lut_init_mismatches_count": 0,
+      "missing_luts_count": 0,
+      "brams_checked": 8,
+      "bram_init_mismatches_count": 0,
+      "io_bels_bound": {},
+      "mapped_cell_types": {
+        "$scopeinfo": 24,
+        "ALU": 1736,
+        "DFF": 181,
+        "DFFC": 249,
+        "DFFCE": 4295,
+        "DFFE": 192,
+        "DFFP": 8,
+        "DFFPE": 49,
+        "DFFR": 2,
+        "DFFRE": 105,
+        "DFFS": 1,
+        "DFFSE": 11,
+        "DPB": 8,
+        "GND": 1,
+        "IBUF": 3,
+        "IOBUF": 5,
+        "LUT1": 1104,
+        "LUT2": 1255,
+        "LUT3": 2717,
+        "LUT4": 8699,
+        "MUX2_LUT5": 1980,
+        "MUX2_LUT6": 285,
+        "MUX2_LUT7": 119,
+        "MUX2_LUT8": 30,
+        "OBUF": 8,
+        "RAM16SDP4": 6,
+        "SDPX9B": 2,
+        "SP": 8,
+        "VCC": 1
+      },
+      "routed_cell_types": {
+        "ALU": 2062,
+        "BUFG": 1,
+        "DFF": 181,
+        "DFFC": 249,
+        "DFFCE": 4295,
+        "DFFE": 192,
+        "DFFP": 8,
+        "DFFPE": 49,
+        "DFFR": 2,
+        "DFFRE": 105,
+        "DFFS": 1,
+        "DFFSE": 11,
+        "DP": 8,
+        "GOWIN_GND": 1,
+        "GOWIN_VCC": 1,
+        "GSR": 1,
+        "IBUF": 3,
+        "IOBUF": 5,
+        "LUT1": 1104,
+        "LUT2": 1255,
+        "LUT3": 2717,
+        "LUT4": 12697,
+        "MUX2_LUT5": 1980,
+        "MUX2_LUT6": 285,
+        "MUX2_LUT7": 119,
+        "MUX2_LUT8": 30,
+        "OBUF": 8,
+        "RAM16SDP4": 6,
+        "SDP": 2,
+        "SP": 8
+      },
+      "structural_check_pass": true
+    },
+    "negative_control": {
+      "mutated_lut": "led_OBUF_O_1_I_LUT1_F",
+      "caught": true,
+      "pass": true
+    }
+  },
+  "full_chip_epistemic_note": "Full-chip hcpu_gowin_top mapped-vs-routed check is a STRUCTURAL AND TIMING CONSISTENCY CHECK (DP / CC) \u2014 NOT a formal miter equivalence proof across all ~15,885 LUTs and 18 BSRAMs.",
+  "archived_full_chip_note": "evidence/ret/after/fpga_build/ preserves loader_ret_fixed.fs, synth.log, timing.log, timing.json, pack.log, program.hex; fresh full-chip synth.json/route.json structural & timing audit is recorded in evidence/routing/FULLCHIP_STRUCTURAL_AUDIT.json."
 }
