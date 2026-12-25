@@ -48,7 +48,7 @@ Hybit stands for *Hijaiyyah Hyperdimensional Bit Integration Technology*. A Hybi
 | [4. Program](#4-program) | `HDOT` gives 12 and 11 | Software machine and simulated processor agree |
 | [5. Hardware](#5-hardware) | This example was not run on a board | Other programs were tested on a Tang Nano 20K |
 
-[Technical guide](docs/hybit-computing.md) / [Check all 28 records and 784 ordered products](docs/examples/hm28_conformance.py) / [Interactive website](https://www.hijaiyyahmathematic.tech/#purpose)
+[Technical guide](docs/hybit-computing.md) / [Journal supplement](supplements/foundations/README.md) / [Check all 28 records and 784 ordered products](docs/examples/hm28_conformance.py) / [Interactive website](https://www.hijaiyyahmathematic.tech/#purpose)
 
 ### Reproduce the example
 
