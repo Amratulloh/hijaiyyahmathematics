@@ -1,7 +1,10 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-24T15:30:32.940484+00:00",
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-25T06:53:37.359664+00:00",
   "live_board_executed": true,
+  "live_board_cases_total": 28,
+  "live_board_cases_passed": 28,
+  "software_only_cases_total": 0,
   "total_cases": 28,
   "passed_cases": 28,
   "failed_cases": 0,
@@ -43,14 +46,14 @@
           "normalized_lines_match": true,
           "byte_len": 2,
           "preview": "0\n",
-          "cycles_hex": "009A469A",
-          "cycles_int": 10110618
+          "cycles_hex": "008C408F",
+          "cycles_int": 9191567
         }
       },
       "category": "zero",
       "word_count": 3,
-      "sram_load_sec": 5.328,
-      "uart_exec_sec": 0.328
+      "sram_load_sec": 4.015,
+      "uart_exec_sec": 0.391
     },
     {
       "program_id": "B02_max_u32",
@@ -74,14 +77,14 @@
           "normalized_lines_match": true,
           "byte_len": 11,
           "preview": "4294967295\n",
-          "cycles_hex": "009A2B60",
-          "cycles_int": 10103648
+          "cycles_hex": "008B05EC",
+          "cycles_int": 9111020
         }
       },
       "category": "max_unsigned_32",
       "word_count": 5,
-      "sram_load_sec": 5.016,
-      "uart_exec_sec": 0.328
+      "sram_load_sec": 4.859,
+      "uart_exec_sec": 0.391
     },
     {
       "program_id": "B03_overflow_wrap",
@@ -105,14 +108,14 @@
           "normalized_lines_match": true,
           "byte_len": 2,
           "preview": "0\n",
-          "cycles_hex": "009B045C",
-          "cycles_int": 10159196
+          "cycles_hex": "0088CE40",
+          "cycles_int": 8965696
         }
       },
       "category": "arith_overflow",
       "word_count": 6,
-      "sram_load_sec": 3.437,
-      "uart_exec_sec": 0.313
+      "sram_load_sec": 3.375,
+      "uart_exec_sec": 0.375
     },
     {
       "program_id": "B04_underflow_wrap",
@@ -136,14 +139,14 @@
           "normalized_lines_match": true,
           "byte_len": 11,
           "preview": "4294967294\n",
-          "cycles_hex": "009A80FD",
-          "cycles_int": 10125565
+          "cycles_hex": "0089D5FF",
+          "cycles_int": 9033215
         }
       },
       "category": "arith_underflow",
       "word_count": 5,
-      "sram_load_sec": 3.531,
-      "uart_exec_sec": 0.328
+      "sram_load_sec": 3.297,
+      "uart_exec_sec": 0.375
     },
     {
       "program_id": "B05_nested_call_ret",
@@ -167,14 +170,14 @@
           "normalized_lines_match": true,
           "byte_len": 3,
           "preview": "22\n",
-          "cycles_hex": "009AA4A8",
-          "cycles_int": 10134696
+          "cycles_hex": "008790BC",
+          "cycles_int": 8884412
         }
       },
       "category": "nested_call_ret",
       "word_count": 9,
-      "sram_load_sec": 5.188,
-      "uart_exec_sec": 0.312
+      "sram_load_sec": 5.031,
+      "uart_exec_sec": 0.391
     },
     {
       "program_id": "B06_invalid_ret_hc05",
@@ -198,14 +201,14 @@
           "normalized_lines_match": true,
           "byte_len": 5,
           "preview": "1234\n",
-          "cycles_hex": "0099EE41",
-          "cycles_int": 10088001
+          "cycles_hex": "00886C0A",
+          "cycles_int": 8940554
         }
       },
       "category": "ret_underflow_hc05",
       "word_count": 6,
-      "sram_load_sec": 6.094,
-      "uart_exec_sec": 0.313
+      "sram_load_sec": 3.265,
+      "uart_exec_sec": 0.375
     },
     {
       "program_id": "B07_halt_squash",
@@ -229,14 +232,14 @@
           "normalized_lines_match": true,
           "byte_len": 3,
           "preview": "77\n",
-          "cycles_hex": "009A51E8",
-          "cycles_int": 10113512
+          "cycles_hex": "00A8CA38",
+          "cycles_int": 11061816
         }
       },
       "category": "halt_shadow_squash",
       "word_count": 5,
-      "sram_load_sec": 3.859,
-      "uart_exec_sec": 0.312
+      "sram_load_sec": 3.438,
+      "uart_exec_sec": 0.391
     },
     {
       "program_id": "B08_branch_loop",
@@ -260,14 +263,14 @@
           "normalized_lines_match": true,
           "byte_len": 3,
           "preview": "15\n",
-          "cycles_hex": "009C0ABE",
-          "cycles_int": 10226366
+          "cycles_hex": "0092686B",
+          "cycles_int": 9594987
         }
       },
       "category": "branch_and_loop",
       "word_count": 8,
-      "sram_load_sec": 7.141,
-      "uart_exec_sec": 0.313
+      "sram_load_sec": 3.953,
+      "uart_exec_sec": 0.406
     },
     {
       "program_id": "B09_stack_push_pop",
@@ -291,14 +294,14 @@
           "normalized_lines_match": true,
           "byte_len": 6,
           "preview": "22\n11\n",
-          "cycles_hex": "03B3D003",
-          "cycles_int": 62115843
+          "cycles_hex": "00895C9B",
+          "cycles_int": 9002139
         }
       },
       "category": "stack_lifo",
       "word_count": 9,
-      "sram_load_sec": 3.718,
-      "uart_exec_sec": 2.219
+      "sram_load_sec": 3.719,
+      "uart_exec_sec": 0.39
     },
     {
       "program_id": "B10_mem_store_load",
@@ -322,14 +325,14 @@
           "normalized_lines_match": true,
           "byte_len": 4,
           "preview": "314\n",
-          "cycles_hex": "009E058C",
-          "cycles_int": 10356108
+          "cycles_hex": "008F2110",
+          "cycles_int": 9380112
         }
       },
       "category": "memory_rw",
       "word_count": 6,
-      "sram_load_sec": 3.516,
-      "uart_exec_sec": 0.328
+      "sram_load_sec": 9.016,
+      "uart_exec_sec": 0.391
     },
     {
       "program_id": "B11_bsm_letters",
@@ -353,14 +356,14 @@
           "normalized_lines_match": true,
           "byte_len": 4,
           "preview": "112\n",
-          "cycles_hex": "009C23D8",
-          "cycles_int": 10232792
+          "cycles_hex": "0093F278",
+          "cycles_int": 9695864
         }
       },
       "category": "hijaiyyah_bsm_112",
       "word_count": 7,
-      "sram_load_sec": 4.906,
-      "uart_exec_sec": 0.328
+      "sram_load_sec": 3.515,
+      "uart_exec_sec": 0.391
     },
     {
       "program_id": "B12_all_28_letters",
@@ -384,14 +387,14 @@
           "normalized_lines_match": true,
           "byte_len": 3,
           "preview": "89\n",
-          "cycles_hex": "009DA887",
-          "cycles_int": 10332295
+          "cycles_hex": "009C136E",
+          "cycles_int": 10228590
         }
       },
       "category": "all_28_letters_theta_89",
       "word_count": 32,
-      "sram_load_sec": 3.578,
-      "uart_exec_sec": 0.328
+      "sram_load_sec": 4.687,
+      "uart_exec_sec": 0.422
     },
     {
       "program_id": "LISAN_01_hello_world",
@@ -415,15 +418,15 @@
           "normalized_lines_match": true,
           "byte_len": 21,
           "preview": "HELLO HIJAIYYAH!\n112\n",
-          "cycles_hex": "00D90600",
-          "cycles_int": 14222848
+          "cycles_hex": "01885FDA",
+          "cycles_int": 25714650
         }
       },
       "category": "lisan_example",
       "word_count": 84,
       "hpg1_ok": true,
-      "sram_load_sec": 3.625,
-      "uart_exec_sec": 0.453
+      "sram_load_sec": 3.937,
+      "uart_exec_sec": 0.86
     },
     {
       "program_id": "LISAN_02_calculator",
@@ -441,13 +444,21 @@
           "normalized_lines_match": true,
           "byte_len": 41,
           "preview": "47\n37\n210\n8\n2\n4294967288\n10\n15\n9\n48\n24\n1\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 41,
+          "preview": "47\n37\n210\n8\n2\n4294967288\n10\n15\n9\n48\n24\n1\n",
+          "cycles_hex": "01354F91",
+          "cycles_int": 20270993
         }
       },
       "category": "lisan_example",
       "word_count": 270,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.672,
+      "uart_exec_sec": 0.718
     },
     {
       "program_id": "LISAN_03_factorial",
@@ -465,13 +476,21 @@
           "normalized_lines_match": true,
           "byte_len": 16,
           "preview": "1\n1\n120\n3628800\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 16,
+          "preview": "1\n1\n120\n3628800\n",
+          "cycles_hex": "00FED67A",
+          "cycles_int": 16701050
         }
       },
       "category": "lisan_example",
       "word_count": 232,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.547,
+      "uart_exec_sec": 0.656
     },
     {
       "program_id": "LISAN_04_fibonacci",
@@ -489,13 +508,21 @@
           "normalized_lines_match": true,
           "byte_len": 33,
           "preview": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 33,
+          "preview": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n",
+          "cycles_hex": "00A6DC8E",
+          "cycles_int": 10935438
         }
       },
       "category": "lisan_example",
       "word_count": 89,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.813,
+      "uart_exec_sec": 0.453
     },
     {
       "program_id": "LISAN_05_nested_branching",
@@ -513,13 +540,21 @@
           "normalized_lines_match": true,
           "byte_len": 10,
           "preview": "1\n2\n3\n4\n5\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 10,
+          "preview": "1\n2\n3\n4\n5\n",
+          "cycles_hex": "01004CF7",
+          "cycles_int": 16796919
         }
       },
       "category": "lisan_example",
       "word_count": 324,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.25,
+      "uart_exec_sec": 0.657
     },
     {
       "program_id": "LISAN_06_nested_loops",
@@ -537,13 +572,21 @@
           "normalized_lines_match": true,
           "byte_len": 3,
           "preview": "48\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "48\n",
+          "cycles_hex": "00EF9B6D",
+          "cycles_int": 15702893
         }
       },
       "category": "lisan_example",
       "word_count": 261,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.765,
+      "uart_exec_sec": 0.641
     },
     {
       "program_id": "LISAN_07_recursion",
@@ -561,13 +604,21 @@
           "normalized_lines_match": true,
           "byte_len": 15,
           "preview": "5040\n21\n21\n820\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 15,
+          "preview": "5040\n21\n21\n820\n",
+          "cycles_hex": "0200E38D",
+          "cycles_int": 33612685
         }
       },
       "category": "lisan_example",
       "word_count": 847,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 4.406,
+      "uart_exec_sec": 1.312
     },
     {
       "program_id": "LISAN_08_sorting",
@@ -585,13 +636,21 @@
           "normalized_lines_match": true,
           "byte_len": 21,
           "preview": "1\n3\n7\n12\n19\n42\n55\n88\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 21,
+          "preview": "1\n3\n7\n12\n19\n42\n55\n88\n",
+          "cycles_hex": "01F77D39",
+          "cycles_int": 32996665
         }
       },
       "category": "lisan_example",
       "word_count": 863,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 4.594,
+      "uart_exec_sec": 1.281
     },
     {
       "program_id": "LISAN_09_searching",
@@ -609,13 +668,21 @@
           "normalized_lines_match": true,
           "byte_len": 28,
           "preview": "4\n4294967295\n0\n7\n4294967295\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 28,
+          "preview": "4\n4294967295\n0\n7\n4294967295\n",
+          "cycles_hex": "0352DB7B",
+          "cycles_int": 55761787
         }
       },
       "category": "lisan_example",
       "word_count": 994,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.313,
+      "uart_exec_sec": 2.125
     },
     {
       "program_id": "LISAN_10_matrix_ops",
@@ -633,13 +700,21 @@
           "normalized_lines_match": true,
           "byte_len": 17,
           "preview": "6\n12\n19\n22\n43\n50\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 17,
+          "preview": "6\n12\n19\n22\n43\n50\n",
+          "cycles_hex": "02C8AE33",
+          "cycles_int": 46706227
         }
       },
       "category": "lisan_example",
       "word_count": 1398,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.485,
+      "uart_exec_sec": 1.765
     },
     {
       "program_id": "LISAN_11_memory_management",
@@ -657,13 +732,21 @@
           "normalized_lines_match": true,
           "byte_len": 28,
           "preview": "77\n99\n123\n1\n15\n25\n112\n22\n11\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 28,
+          "preview": "77\n99\n123\n1\n15\n25\n112\n22\n11\n",
+          "cycles_hex": "0192DE94",
+          "cycles_int": 26402452
         }
       },
       "category": "lisan_example",
       "word_count": 378,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.484,
+      "uart_exec_sec": 1.016
     },
     {
       "program_id": "LISAN_12_io_uart",
@@ -681,13 +764,21 @@
           "normalized_lines_match": true,
           "byte_len": 11,
           "preview": "RX:H\n72\n73\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "RX:H\n72\n73\n",
+          "cycles_hex": "00BA1A1C",
+          "cycles_int": 12196380
         }
       },
       "category": "lisan_example",
       "word_count": 76,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.406,
+      "uart_exec_sec": 0.5
     },
     {
       "program_id": "LISAN_13_codex_ops",
@@ -705,13 +796,21 @@
           "normalized_lines_match": true,
           "byte_len": 45,
           "preview": "1\n1\n1\n1\n65824\n285212673\n16144\n2586908108\n0\n5\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 45,
+          "preview": "1\n1\n1\n1\n65824\n285212673\n16144\n2586908108\n0\n5\n",
+          "cycles_hex": "01E00395",
+          "cycles_int": 31458197
         }
       },
       "category": "lisan_example",
       "word_count": 888,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 4.063,
+      "uart_exec_sec": 1.203
     },
     {
       "program_id": "LISAN_14_geometric_ops",
@@ -729,13 +828,21 @@
           "normalized_lines_match": true,
           "byte_len": 19,
           "preview": "10\n6\n4\n2\n112\n9\n8\n0\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 19,
+          "preview": "10\n6\n4\n2\n112\n9\n8\n0\n",
+          "cycles_hex": "022EBDF4",
+          "cycles_int": 36617716
         }
       },
       "category": "lisan_example",
       "word_count": 1055,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 3.891,
+      "uart_exec_sec": 1.406
     },
     {
       "program_id": "LISAN_15_all_28_letters",
@@ -753,13 +860,21 @@
           "normalized_lines_match": true,
           "byte_len": 15,
           "preview": "89\n52\n480\n28\n1\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 15,
+          "preview": "89\n52\n480\n28\n1\n",
+          "cycles_hex": "02D64DD5",
+          "cycles_int": 47599061
         }
       },
       "category": "lisan_example",
       "word_count": 596,
       "hpg1_ok": true,
-      "sram_load_sec": null,
-      "uart_exec_sec": null
+      "sram_load_sec": 7.032,
+      "uart_exec_sec": 1.656
     },
     {
       "program_id": "LISAN_16_minsky_universal",
@@ -783,15 +898,15 @@
           "normalized_lines_match": true,
           "byte_len": 6,
           "preview": "12\n36\n",
-          "cycles_hex": "01824B67",
-          "cycles_int": 25316199
+          "cycles_hex": "04466E26",
+          "cycles_int": 71724582
         }
       },
       "category": "lisan_example",
       "word_count": 1552,
       "hpg1_ok": true,
-      "sram_load_sec": 13.516,
-      "uart_exec_sec": 0.859
+      "sram_load_sec": 3.469,
+      "uart_exec_sec": 2.703
     }
   ]
 }
