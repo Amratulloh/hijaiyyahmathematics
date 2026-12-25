@@ -1,0 +1,211 @@
+{
+  "schema_version": "2.0",
+  "generated_utc": "2026-12-24T20:02:25.329947+00:00",
+  "status": "FORMALLY_VERIFIED_PARTIAL",
+  "pipeline_fwd_ctrl_proof": {
+    "sabotage": 0,
+    "mode": "prove",
+    "duration_sec": 6.36,
+    "returncode": 0,
+    "pass": true,
+    "zero_undriven_warnings": true,
+    "tail": [
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] engine_0.induction: Status returned by engine for induction: pass",
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)",
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] summary: Elapsed process time unvailable on Windows",
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase",
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] summary: engine_0 (smtbmc bitwuzla) returned pass for induction",
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] summary: engine_0 did not produce any traces",
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] summary: successful proof by k-induction.",
+      "SBY  3:01:57 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab0-0fmorfu1\\run] DONE (PASS, rc=0)"
+    ]
+  },
+  "trap_fetch_proof": {
+    "mode": "prove",
+    "sabotage": 0,
+    "depth": 6,
+    "duration_sec": 5.17,
+    "returncode": 0,
+    "pass": true,
+    "zero_undriven_warnings": true,
+    "tail": [
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] engine_0.basecase: Status returned by engine for basecase: pass",
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)",
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] summary: Elapsed process time unvailable on Windows",
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase",
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] summary: engine_0 (smtbmc bitwuzla) returned pass for induction",
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] summary: engine_0 did not produce any traces",
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] summary: successful proof by k-induction.",
+      "SBY  3:02:09 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab0-bog09dxb\\run] DONE (PASS, rc=0)"
+    ]
+  },
+  "trap_fetch_cover": {
+    "mode": "cover",
+    "sabotage": 0,
+    "depth": 12,
+    "duration_sec": 4.89,
+    "returncode": 0,
+    "pass": true,
+    "zero_undriven_warnings": true,
+    "tail": [
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] summary:   reached cover statement hcpu_trap_fetch_formal._witness_.cover_trap_fetch_properties_sv_286_cover_743 at trap_fetch_properties.sv:286.13-286.97 step 3",
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] summary: cover trace: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run\\engine_0\\trace2.vcd",
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] summary:   reached cover statement hcpu_trap_fetch_formal._witness_.cover_trap_fetch_properties_sv_284_cover_735 at trap_fetch_properties.sv:284.13-284.120 step 3",
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] summary: cover trace: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run\\engine_0\\trace3.vcd",
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] summary:   reached cover statement hcpu_trap_fetch_formal._witness_.cover_trap_fetch_properties_sv_282_cover_726 at trap_fetch_properties.sv:282.13-282.194 step 3",
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] summary: cover trace: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run\\engine_0\\trace4.vcd",
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] summary:   reached cover statement hcpu_trap_fetch_formal._witness_.cover_trap_fetch_properties_sv_280_cover_718 at trap_fetch_properties.sv:280.13-280.177 step 3",
+      "SBY  3:02:14 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-cover-sab0-kvluxr_4\\run] DONE (PASS, rc=0)"
+    ]
+  },
+  "negative_control": {
+    "sabotage": 1,
+    "mode": "prove",
+    "duration_sec": 6.69,
+    "returncode": 2,
+    "pass": true,
+    "zero_undriven_warnings": true,
+    "tail": [
+      "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)",
+      "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: Elapsed process time unvailable on Windows",
+      "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: engine_0 (smtbmc bitwuzla) returned FAIL for basecase",
+      "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: counterexample trace [basecase]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run\\engine_0\\trace.vcd",
+      "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary:   failed assertion hcpu_pipeline_formal._witness_.check_pipeline_properties_sv_69_assert_105 at pipeline_properties.sv:69.17-69.44",
+      "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: counterexample trace [induction]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run\\engine_0\\trace_induct.vcd",
+      "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary:   failed assertion hcpu_pipeline_formal._witness_.check_pipeline_properties_sv_69_assert_105 at pipeline_properties.sv:69.17-69.44",
+      "SBY  3:02:04 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] DONE (FAIL, rc=2)"
+    ]
+  },
+  "negative_controls": {
+    "nc1_wrong_mem_over_ex_forwarding": {
+      "sabotage": 1,
+      "mode": "prove",
+      "duration_sec": 6.69,
+      "returncode": 2,
+      "pass": true,
+      "zero_undriven_warnings": true,
+      "tail": [
+        "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)",
+        "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: Elapsed process time unvailable on Windows",
+        "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: engine_0 (smtbmc bitwuzla) returned FAIL for basecase",
+        "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: counterexample trace [basecase]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run\\engine_0\\trace.vcd",
+        "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary:   failed assertion hcpu_pipeline_formal._witness_.check_pipeline_properties_sv_69_assert_105 at pipeline_properties.sv:69.17-69.44",
+        "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary: counterexample trace [induction]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run\\engine_0\\trace_induct.vcd",
+        "SBY  3:02:03 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] summary:   failed assertion hcpu_pipeline_formal._witness_.check_pipeline_properties_sv_69_assert_105 at pipeline_properties.sv:69.17-69.44",
+        "SBY  3:02:04 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-pipe-sab1-vevrldvz\\run] DONE (FAIL, rc=2)"
+      ]
+    },
+    "nc2_broken_trap_epc_0nop_bypass": {
+      "mode": "prove",
+      "sabotage": 1,
+      "depth": 6,
+      "duration_sec": 5.12,
+      "returncode": 2,
+      "pass": true,
+      "zero_undriven_warnings": true,
+      "tail": [
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)",
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] summary: Elapsed process time unvailable on Windows",
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] summary: engine_0 (smtbmc bitwuzla) returned FAIL for basecase",
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] summary: counterexample trace [basecase]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run\\engine_0\\trace.vcd",
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] summary:   failed assertion hcpu_trap_fetch_formal._witness_.assert_trap_fetch_properties_sv_133_assert_470 at trap_fetch_properties.sv:133.21-133.53",
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] summary: counterexample trace [induction]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run\\engine_0\\trace_induct.vcd",
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] summary:   failed assertion hcpu_trap_fetch_formal._witness_.assert_trap_fetch_properties_sv_133_assert_470 at trap_fetch_properties.sv:133.21-133.53",
+        "SBY  3:02:19 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab1-b8v6bxfv\\run] DONE (FAIL, rc=2)"
+      ]
+    },
+    "nc3_pc_valid_tied_high_shadow_bug": {
+      "mode": "prove",
+      "sabotage": 2,
+      "depth": 6,
+      "duration_sec": 5.28,
+      "returncode": 2,
+      "pass": true,
+      "zero_undriven_warnings": true,
+      "tail": [
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)",
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] summary: Elapsed process time unvailable on Windows",
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] summary: engine_0 (smtbmc bitwuzla) returned FAIL for basecase",
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] summary: counterexample trace [basecase]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run\\engine_0\\trace.vcd",
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] summary:   failed assertion hcpu_trap_fetch_formal._witness_.assert_trap_fetch_properties_sv_162_assert_498 at trap_fetch_properties.sv:162.17-162.46",
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] summary: counterexample trace [induction]: C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run\\engine_0\\trace_induct.vcd",
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] summary:   failed assertion hcpu_trap_fetch_formal._witness_.assert_trap_fetch_properties_sv_162_assert_498 at trap_fetch_properties.sv:162.17-162.46",
+        "SBY  3:02:25 [C:\\Users\\COSMIC~1\\AppData\\Local\\Temp\\p9-tf-prove-sab2-1d7txdbb\\run] DONE (FAIL, rc=2)"
+      ]
+    },
+    "all_pass": true
+  },
+  "ret_full_pipeline_reference": "Reproduced in Phase P0: ret_inductive_prove (PASS), ret_top_bmc (PASS), ret_top_cover (PASS), ret_top_neg_control (FAIL/caught)",
+  "lean_specs": [
+    {
+      "file": "formal/pipeline/ArchitecturalState.lean",
+      "sha256": "a8be7cf966723faab6894f9f803646d13f1fb9b667d90a8d564874e85d7f8093",
+      "theorems": [
+        "arch_ret_empty_faults",
+        "arch_ret_nonempty_pops"
+      ],
+      "theorem_count": 2,
+      "zero_sorry_admit": true,
+      "lean_3511_live_pass": true
+    },
+    {
+      "file": "formal/pipeline/Exceptions.lean",
+      "sha256": "06b5f7864a2997f246052c43e951c304f7330440acf72efe600a70e71cb80d66",
+      "theorems": [
+        "eret_bypass_zero_distance",
+        "eret_no_bypass_uses_reg",
+        "irq_blocked_in_redirect_shadow"
+      ],
+      "theorem_count": 3,
+      "zero_sorry_admit": true,
+      "lean_3511_live_pass": true
+    },
+    {
+      "file": "formal/pipeline/Loader.lean",
+      "sha256": "01e01c73232188d64641034a33dfc8d64c05ff241aae7922effbfd0e24133173",
+      "theorems": [
+        "load_words_preserves_below",
+        "loader_preserves_first_word",
+        "loader_preserves_bootloader"
+      ],
+      "theorem_count": 3,
+      "zero_sorry_admit": true,
+      "lean_3511_live_pass": true
+    },
+    {
+      "file": "formal/pipeline/Progress.lean",
+      "sha256": "7f7448ed3a053e0dd28c7ee96672572cd1a309cfb0aa8fd9eac7ee1ce3eed3d5",
+      "theorems": [
+        "bounded_wait_terminates"
+      ],
+      "theorem_count": 1,
+      "zero_sorry_admit": true,
+      "lean_3511_live_pass": true
+    },
+    {
+      "file": "formal/pipeline/Refinement.lean",
+      "sha256": "85ea2129d8184acf7ed8c0e4ee9b3bdb0c408acd20d42c26a94e90fca3f6fa3f",
+      "theorems": [
+        "multi_cycle_refinement"
+      ],
+      "theorem_count": 1,
+      "zero_sorry_admit": true,
+      "lean_3511_live_pass": true
+    },
+    {
+      "file": "formal/pipeline/Retirement.lean",
+      "sha256": "8afa6d577230a426eac3cbffd2854ca620f94ebdb59065690294284f0af0d4e6",
+      "theorems": [
+        "halted_suppresses_retirement",
+        "progress_no_infinite_stutter_at_zero"
+      ],
+      "theorem_count": 2,
+      "zero_sorry_admit": true,
+      "lean_3511_live_pass": true
+    }
+  ],
+  "lean_3511_all_live_passed": true,
+  "remaining_obligations": [
+    "Full 5-stage monolithic inductive stuttering invariant across all 84 opcodes simultaneously inside `hcpu_top.v` (currently proved compositionally for RET/CALL/halt_squash, forwarding priority, controller hazards, and coupled fetch+trap pc_valid/EPC/MODE/privilege contracts; full-top multi-cycle induction for simultaneous memory/UART/SDIO/trap interleaving remains open)."
+  ]
+}

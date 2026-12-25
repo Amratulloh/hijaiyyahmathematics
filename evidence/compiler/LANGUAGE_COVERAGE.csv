@@ -1,0 +1,26 @@
+feature_id,module,constructs,verification_status,notes
+01_Lexical_Analysis,lexer.py,"tokenize, whitespace_invariant",EMPIRICALLY_VALIDATED,Whitespace invariance verified across 16/16 examples
+02_Parsing,parser.py,parse_program,EMPIRICALLY_VALIDATED,Grammar parsed across 16/16 examples
+03_AST,ast_nodes.py,"ProgramAST, Expr, Stmt",FORMALLY_VERIFIED_PARTIAL,Formalized in Syntax.lean
+04_Well_Formedness,semantic.py,analyze_program,FORMALLY_VERIFIED_PARTIAL,Stack/var bounds formalized in WellFormed.lean
+05_Types_Semantics,semantic.py,TypeSpec,FORMALLY_VERIFIED_PARTIAL,32-bit vs unbounded boundary in Semantics.lean
+06_Variables_Assignment,compiler.py,"VarDecl, ConstDecl, AssignStmt",FORMALLY_VERIFIED_PARTIAL,RAM disjointness Z3 + Statements.lean
+07_Arithmetic_Expressions,compiler.py,"IntLit, BinaryOp (+,-,*,bitwise)",FORMALLY_VERIFIED,Z3 QF_BV all 2^32 literals & ALU + Expressions.lean
+08_Comparisons,compiler.py,"EQ, NE, LT, LE, GT, GE",FORMALLY_VERIFIED,Z3 QF_BV all 2^64 pairs (P8-Z3-CMP-LAWS)
+09_Conditionals,compiler.py,IfStmt,FORMALLY_VERIFIED_PARTIAL,P8-Z3-IF-POLARITY (all 2^32 conds) + ControlFlow.lean + 16/16 TV
+10_Loops,compiler.py,"WhileStmt, ForStmt, Break/Continue",FORMALLY_VERIFIED_PARTIAL,P8-Z3-WHILE-BACKEDGE + P8-Z3-FOR-BOUND + ControlFlow.lean (fuel monotonicity) + TV
+11_Functions,compiler.py,"FnDef, CallExpr, ReturnStmt",FORMALLY_VERIFIED_PARTIAL,Software frame roundtrip in Functions.lean + TV
+12_Recursion,compiler.py,RAM CALL_STACK 0x400..0x6FF,FORMALLY_VERIFIED_PARTIAL,Frame roundtrip + RAM disjointness Z3
+13_Stack_Frames,compiler.py,"SP_CALL, FP=R14, ESP=R15",FORMALLY_VERIFIED,Z3 pairwise RAM non-aliasing + Memory.lean
+14_Memory_Arrays_Matrices,compiler.py,"ArrayDecl, MatrixDecl, Alloc, Free",EMPIRICALLY_VALIDATED,Translation-validated on official examples
+15_Input_Output,compiler.py,"PrintInt, PrintStr, UartPutc, UartExpr",FORMALLY_VERIFIED_PARTIAL,Trace algebra in InputOutput.lean + TV
+16_28_Hijaiyyah_Letters,compiler.py,HybitLetterLit (0xE0..0xFB),EXHAUSTIVELY_CHECKED,28/28 letters match MASTER_TABLE
+17_Codex_Operations,compiler.py,"CodexOp (HCADD, CGET, CSET, HGRD...)",EMPIRICALLY_VALIDATED,Translation-validated + P4 opcode proofs
+18_Errors_Faults,compiler.py,"TryCatchStmt, ThrowStmt, HaltStmt",EMPIRICALLY_VALIDATED,Explicit error codes + TRY_STACK bounds
+19_CellIR,cell_ir_lower.py,lower_to_cell_ir,EMPIRICALLY_VALIDATED,Lowered & validated on 16/16 examples
+20_Instruction_Selection,compiler.py,"_emit_load_imm, _compile_expr",FORMALLY_VERIFIED_PARTIAL,Z3 32-bit literal & ALU proofs + TV
+21_Register_Allocation,compiler.py,"Fixed R0..R15, H0..H15 convention",FORMALLY_VERIFIED_PARTIAL,Non-overlapping register convention
+22_Assembly_Generation,compiler.py,assembly_lines,FORMALLY_VERIFIED,Connected to P3 assembler proofs
+23_Machine_Code_Gen,assembler.py,assemble(base=0 / base=64),FORMALLY_VERIFIED,"P3 6/6 Z3 QF_BV + 134,322 round-trips"
+24_HPG1_Container,build_container.py,"build, load_check_raw, load_check, 4-B'",FORMALLY_VERIFIED_PARTIAL,Z3 QF_BV (5/5) + Lean 3.51.1 Hpg1Container.lean + 16/16 containers + 5/5 NCs
+25_Loader_Initialization,loader.hasm,UART loader base=64,EMPIRICALLY_VALIDATED,P1 BYTE_IDENTICAL program.hex + P2 live board

@@ -1,0 +1,797 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-24T15:30:32.940484+00:00",
+  "live_board_executed": true,
+  "total_cases": 28,
+  "passed_cases": 28,
+  "failed_cases": 0,
+  "archived_ret_replay": {
+    "status": "EMPIRICALLY_VALIDATED",
+    "source": "evidence/ret/after/RET_FPGA_RESULTS.json",
+    "sha256": "53215bcb8719f06a5369063890e5965f2a2f91e127be737b590e03f372e583f2",
+    "total_runs": 73,
+    "passed_runs": 73,
+    "failed_runs": 0,
+    "bitstream_sha256": "b1d257dc077f6f0c4360cd3ad22ceca038540a8395ede5492e1eddd7585c1cfd",
+    "bad_items": []
+  },
+  "negative_control": {
+    "clean_trace_accepted": true,
+    "tampered_ret_leak_rejected": true,
+    "pass": true
+  },
+  "cases": [
+    {
+      "program_id": "B01_zero",
+      "expected_len": 2,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 2,
+          "preview": "0\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 2,
+          "preview": "0\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 2,
+          "preview": "0\n",
+          "cycles_hex": "009A469A",
+          "cycles_int": 10110618
+        }
+      },
+      "category": "zero",
+      "word_count": 3,
+      "sram_load_sec": 5.328,
+      "uart_exec_sec": 0.328
+    },
+    {
+      "program_id": "B02_max_u32",
+      "expected_len": 11,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "4294967295\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "4294967295\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "4294967295\n",
+          "cycles_hex": "009A2B60",
+          "cycles_int": 10103648
+        }
+      },
+      "category": "max_unsigned_32",
+      "word_count": 5,
+      "sram_load_sec": 5.016,
+      "uart_exec_sec": 0.328
+    },
+    {
+      "program_id": "B03_overflow_wrap",
+      "expected_len": 2,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 2,
+          "preview": "0\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 2,
+          "preview": "0\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 2,
+          "preview": "0\n",
+          "cycles_hex": "009B045C",
+          "cycles_int": 10159196
+        }
+      },
+      "category": "arith_overflow",
+      "word_count": 6,
+      "sram_load_sec": 3.437,
+      "uart_exec_sec": 0.313
+    },
+    {
+      "program_id": "B04_underflow_wrap",
+      "expected_len": 11,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "4294967294\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "4294967294\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "4294967294\n",
+          "cycles_hex": "009A80FD",
+          "cycles_int": 10125565
+        }
+      },
+      "category": "arith_underflow",
+      "word_count": 5,
+      "sram_load_sec": 3.531,
+      "uart_exec_sec": 0.328
+    },
+    {
+      "program_id": "B05_nested_call_ret",
+      "expected_len": 3,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "22\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "22\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "22\n",
+          "cycles_hex": "009AA4A8",
+          "cycles_int": 10134696
+        }
+      },
+      "category": "nested_call_ret",
+      "word_count": 9,
+      "sram_load_sec": 5.188,
+      "uart_exec_sec": 0.312
+    },
+    {
+      "program_id": "B06_invalid_ret_hc05",
+      "expected_len": 5,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 5,
+          "preview": "1234\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 5,
+          "preview": "1234\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 5,
+          "preview": "1234\n",
+          "cycles_hex": "0099EE41",
+          "cycles_int": 10088001
+        }
+      },
+      "category": "ret_underflow_hc05",
+      "word_count": 6,
+      "sram_load_sec": 6.094,
+      "uart_exec_sec": 0.313
+    },
+    {
+      "program_id": "B07_halt_squash",
+      "expected_len": 3,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "77\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "77\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "77\n",
+          "cycles_hex": "009A51E8",
+          "cycles_int": 10113512
+        }
+      },
+      "category": "halt_shadow_squash",
+      "word_count": 5,
+      "sram_load_sec": 3.859,
+      "uart_exec_sec": 0.312
+    },
+    {
+      "program_id": "B08_branch_loop",
+      "expected_len": 3,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "15\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "15\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "15\n",
+          "cycles_hex": "009C0ABE",
+          "cycles_int": 10226366
+        }
+      },
+      "category": "branch_and_loop",
+      "word_count": 8,
+      "sram_load_sec": 7.141,
+      "uart_exec_sec": 0.313
+    },
+    {
+      "program_id": "B09_stack_push_pop",
+      "expected_len": 6,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 6,
+          "preview": "22\n11\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 6,
+          "preview": "22\n11\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 6,
+          "preview": "22\n11\n",
+          "cycles_hex": "03B3D003",
+          "cycles_int": 62115843
+        }
+      },
+      "category": "stack_lifo",
+      "word_count": 9,
+      "sram_load_sec": 3.718,
+      "uart_exec_sec": 2.219
+    },
+    {
+      "program_id": "B10_mem_store_load",
+      "expected_len": 4,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 4,
+          "preview": "314\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 4,
+          "preview": "314\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 4,
+          "preview": "314\n",
+          "cycles_hex": "009E058C",
+          "cycles_int": 10356108
+        }
+      },
+      "category": "memory_rw",
+      "word_count": 6,
+      "sram_load_sec": 3.516,
+      "uart_exec_sec": 0.328
+    },
+    {
+      "program_id": "B11_bsm_letters",
+      "expected_len": 4,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 4,
+          "preview": "112\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 4,
+          "preview": "112\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 4,
+          "preview": "112\n",
+          "cycles_hex": "009C23D8",
+          "cycles_int": 10232792
+        }
+      },
+      "category": "hijaiyyah_bsm_112",
+      "word_count": 7,
+      "sram_load_sec": 4.906,
+      "uart_exec_sec": 0.328
+    },
+    {
+      "program_id": "B12_all_28_letters",
+      "expected_len": 3,
+      "all_engines_agree": true,
+      "engines": {
+        "hisa_machine": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "89\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "89\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "89\n",
+          "cycles_hex": "009DA887",
+          "cycles_int": 10332295
+        }
+      },
+      "category": "all_28_letters_theta_89",
+      "word_count": 32,
+      "sram_load_sec": 3.578,
+      "uart_exec_sec": 0.328
+    },
+    {
+      "program_id": "LISAN_01_hello_world",
+      "expected_len": 21,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 21,
+          "preview": "HELLO HIJAIYYAH!\n112\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 21,
+          "preview": "HELLO HIJAIYYAH!\n112\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 21,
+          "preview": "HELLO HIJAIYYAH!\n112\n",
+          "cycles_hex": "00D90600",
+          "cycles_int": 14222848
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 84,
+      "hpg1_ok": true,
+      "sram_load_sec": 3.625,
+      "uart_exec_sec": 0.453
+    },
+    {
+      "program_id": "LISAN_02_calculator",
+      "expected_len": 41,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 41,
+          "preview": "47\n37\n210\n8\n2\n4294967288\n10\n15\n9\n48\n24\n1\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 41,
+          "preview": "47\n37\n210\n8\n2\n4294967288\n10\n15\n9\n48\n24\n1\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 270,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_03_factorial",
+      "expected_len": 16,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 16,
+          "preview": "1\n1\n120\n3628800\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 16,
+          "preview": "1\n1\n120\n3628800\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 232,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_04_fibonacci",
+      "expected_len": 33,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 33,
+          "preview": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 33,
+          "preview": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n89\n144\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 89,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_05_nested_branching",
+      "expected_len": 10,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 10,
+          "preview": "1\n2\n3\n4\n5\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 10,
+          "preview": "1\n2\n3\n4\n5\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 324,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_06_nested_loops",
+      "expected_len": 3,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "48\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 3,
+          "preview": "48\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 261,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_07_recursion",
+      "expected_len": 15,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 15,
+          "preview": "5040\n21\n21\n820\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 15,
+          "preview": "5040\n21\n21\n820\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 847,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_08_sorting",
+      "expected_len": 21,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 21,
+          "preview": "1\n3\n7\n12\n19\n42\n55\n88\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 21,
+          "preview": "1\n3\n7\n12\n19\n42\n55\n88\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 863,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_09_searching",
+      "expected_len": 28,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 28,
+          "preview": "4\n4294967295\n0\n7\n4294967295\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 28,
+          "preview": "4\n4294967295\n0\n7\n4294967295\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 994,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_10_matrix_ops",
+      "expected_len": 17,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 17,
+          "preview": "6\n12\n19\n22\n43\n50\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 17,
+          "preview": "6\n12\n19\n22\n43\n50\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 1398,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_11_memory_management",
+      "expected_len": 28,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 28,
+          "preview": "77\n99\n123\n1\n15\n25\n112\n22\n11\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 28,
+          "preview": "77\n99\n123\n1\n15\n25\n112\n22\n11\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 378,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_12_io_uart",
+      "expected_len": 11,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "RX:H\n72\n73\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 11,
+          "preview": "RX:H\n72\n73\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 76,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_13_codex_ops",
+      "expected_len": 45,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 45,
+          "preview": "1\n1\n1\n1\n65824\n285212673\n16144\n2586908108\n0\n5\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 45,
+          "preview": "1\n1\n1\n1\n65824\n285212673\n16144\n2586908108\n0\n5\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 888,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_14_geometric_ops",
+      "expected_len": 19,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 19,
+          "preview": "10\n6\n4\n2\n112\n9\n8\n0\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 19,
+          "preview": "10\n6\n4\n2\n112\n9\n8\n0\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 1055,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_15_all_28_letters",
+      "expected_len": 15,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 15,
+          "preview": "89\n52\n480\n28\n1\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 15,
+          "preview": "89\n52\n480\n28\n1\n"
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 596,
+      "hpg1_ok": true,
+      "sram_load_sec": null,
+      "uart_exec_sec": null
+    },
+    {
+      "program_id": "LISAN_16_minsky_universal",
+      "expected_len": 6,
+      "all_engines_agree": true,
+      "engines": {
+        "lisan_evaluator": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 6,
+          "preview": "12\n36\n"
+        },
+        "hvm": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 6,
+          "preview": "12\n36\n"
+        },
+        "physical_board": {
+          "exact_bytes_match": true,
+          "normalized_lines_match": true,
+          "byte_len": 6,
+          "preview": "12\n36\n",
+          "cycles_hex": "01824B67",
+          "cycles_int": 25316199
+        }
+      },
+      "category": "lisan_example",
+      "word_count": 1552,
+      "hpg1_ok": true,
+      "sram_load_sec": 13.516,
+      "uart_exec_sec": 0.859
+    }
+  ]
+}

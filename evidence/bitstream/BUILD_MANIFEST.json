@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "phase": "P1",
+  "generated_utc": "2026-12-24T17:41:44.516758+00:00",
+  "claim_level": "ARTIFACT_INTEGRITY_AND_BUILD_REPRODUCIBILITY (not semantic equivalence)",
+  "git_head": "4d39c29f84da9229f1236d560e14c54bb7390776",
+  "uncommitted_rtl_diff_stat": "rtl/docs/HCPU_MICROARCHITECTURE.md    |  4 +-\n rtl/docs/Hybit Architecture (HCPU).md |  4 +-\n rtl/fpga/gowin/hcpu_gowin_top.v       | 27 +++++++++-----\n rtl/hcpu_execute.v                    | 29 ++++++++-------\n rtl/hcpu_top.v                        | 70 ++++++++++++++++++++---------------\n rtl/mpw/MPW_SHUTTLE_PLAN.md           |  2 +-\n rtl/mpw/synth_hcpu.ys                 |  5 +++\n 7 files changed, 84 insertions(+), 57 deletions(-)",
+  "target_hardware": {
+    "board": "Sipeed Tang Nano 20K",
+    "device": "GW2AR-LV18QN88C8/I7",
+    "family": "GW2A-18C",
+    "clock_mhz": 27.0,
+    "constraints_file": "rtl/fpga/gowin/hcpu_gowin.cst",
+    "pin_constraints": [
+      {
+        "signal": "clk_27m",
+        "pin": "4"
+      },
+      {
+        "signal": "btn_rst_n",
+        "pin": "87"
+      },
+      {
+        "signal": "uart_txd",
+        "pin": "69"
+      },
+      {
+        "signal": "uart_rxd",
+        "pin": "70"
+      },
+      {
+        "signal": "led[0]",
+        "pin": "15"
+      },
+      {
+        "signal": "led[1]",
+        "pin": "16"
+      },
+      {
+        "signal": "led[2]",
+        "pin": "17"
+      },
+      {
+        "signal": "led[3]",
+        "pin": "18"
+      },
+      {
+        "signal": "led[4]",
+        "pin": "19"
+      },
+      {
+        "signal": "led[5]",
+        "pin": "20"
+      },
+      {
+        "signal": "sd_clk",
+        "pin": "83"
+      },
+      {
+        "signal": "sd_cmd",
+        "pin": "82"
+      },
+      {
+        "signal": "sd_dat[0]",
+        "pin": "84"
+      },
+      {
+        "signal": "sd_dat[1]",
+        "pin": "85"
+      },
+      {
+        "signal": "sd_dat[2]",
+        "pin": "80"
+      },
+      {
+        "signal": "sd_dat[3]",
+        "pin": "81"
+      }
+    ]
+  },
+  "toolchain": {
+    "yosys": "Yosys 0.72+34 (git sha1 f91aacab1, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+    "nextpnr_himbaechel": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-218-g0989c9d4)",
+    "gowin_pack": "apicula (oss-cad-suite)",
+    "openFPGALoader": "openFPGALoader v1.2.0"
+  },
+  "historical_bitstreams": {
+    "hcpu_loader_print32.fs": {
+      "path": "bahasa-hijaiyyah/fpga/hcpu_loader_print32.fs",
+      "expected_sha256": "087e3023631b3344051222e3eff9e8bbf3c25235b15c835c7c479210a5a5f053",
+      "reference_source": "bahasa-hijaiyyah/fpga/README.md + evidence/ret/evidence.json (before_fix)",
+      "role": "Historical pre-RET-fix PRINT32 UART bridge loader (Tang Nano 20K)",
+      "exists": true,
+      "size": 7263640,
+      "actual_sha256": "087e3023631b3344051222e3eff9e8bbf3c25235b15c835c7c479210a5a5f053",
+      "sha256_match": true
+    },
+    "loader_ret_fixed.fs": {
+      "path": "evidence/ret/after/fpga_build/loader_ret_fixed.fs",
+      "expected_sha256": "b1d257dc077f6f0c4360cd3ad22ceca038540a8395ede5492e1eddd7585c1cfd",
+      "reference_source": "evidence/ret/evidence.json (after_fix) + evidence/ret/SHA256SUMS",
+      "role": "Post-RET-fix (ex_fault_halt) + PRINT32 UART bridge loader (Tang Nano 20K, STA 30.83 MHz)",
+      "exists": true,
+      "size": 7261512,
+      "actual_sha256": "b1d257dc077f6f0c4360cd3ad22ceca038540a8395ede5492e1eddd7585c1cfd",
+      "sha256_match": true
+    }
+  },
+  "loader_program_hex_parity": {
+    "status": "BYTE_IDENTICAL",
+    "fresh_normalized_sha256": "6ae7278a26bdd45c1d28c9711ec6f86d7049d788baf00ab494f26638f883ef3e",
+    "archived_normalized_sha256": "6ae7278a26bdd45c1d28c9711ec6f86d7049d788baf00ab494f26638f883ef3e",
+    "word_count": 36
+  },
+  "dual_build_reproducibility": {
+    "classification": "BYTE_IDENTICAL",
+    "seed": 1,
+    "mode": "two_tier_wsl_dual_build",
+    "full_chip_hcpu_gowin_top_synth_identical": true,
+    "full_chip_preplace_checksum_matches_archived_0x77742e76": true,
+    "full_chip_runs": [
+      {
+        "run": 1,
+        "scope": "full_chip_hcpu_gowin_top (15,885 LUT4, 5,129 DFF, 18 BSRAM)",
+        "duration_sec": 299.16,
+        "synth_json_sha256": "4521ebefedc89d74b05ce08947562283bee420599f458f0ffbe9e14c16631d35",
+        "synth_json_size": 36388412,
+        "nextpnr_preplace_checksum": "0x77742e76"
+      },
+      {
+        "run": 2,
+        "scope": "full_chip_hcpu_gowin_top (15,885 LUT4, 5,129 DFF, 18 BSRAM)",
+        "duration_sec": 197.32,
+        "synth_json_sha256": "4521ebefedc89d74b05ce08947562283bee420599f458f0ffbe9e14c16631d35",
+        "synth_json_size": 36388412,
+        "nextpnr_preplace_checksum": "0x77742e76"
+      }
+    ],
+    "scoped_bitstream_hcpu_controller_synth_identical": true,
+    "scoped_bitstream_hcpu_controller_route_identical": true,
+    "scoped_bitstream_hcpu_controller_fs_identical": true,
+    "scoped_bitstream_runs": [
+      {
+        "run": 1,
+        "scope": "hcpu_controller (GW2AR-LV18QN88C8/I7 full Yosys+nextpnr+gowin_pack)",
+        "seed": 1,
+        "duration_sec": 37.87,
+        "synth_json_sha256": "e75148872116894393b945874eeefc53081efb40f6054c588f702af54a24003a",
+        "route_json_sha256": "827a5b6304acb85f97e232521ab5587311f8d67d73380772b0733fbbb3c175c3",
+        "bitstream_sha256": "b7ecb350cc30a36c6277494e48c3fbc689995a28d9b6ca5c1f18e45c85d0acd3",
+        "bitstream_size": 4618824
+      },
+      {
+        "run": 2,
+        "scope": "hcpu_controller (GW2AR-LV18QN88C8/I7 full Yosys+nextpnr+gowin_pack)",
+        "seed": 1,
+        "duration_sec": 27.06,
+        "synth_json_sha256": "e75148872116894393b945874eeefc53081efb40f6054c588f702af54a24003a",
+        "route_json_sha256": "827a5b6304acb85f97e232521ab5587311f8d67d73380772b0733fbbb3c175c3",
+        "bitstream_sha256": "b7ecb350cc30a36c6277494e48c3fbc689995a28d9b6ca5c1f18e45c85d0acd3",
+        "bitstream_size": 4618824
+      }
+    ],
+    "full_chip_2x_pnr_wallclock_note": "Measured on this 2-core host: 1x full-chip hcpu_gowin_top (15,666 cells) analytical placement requires ~30-40 min (2x ~70 min); Run 1 reached analytical iter #3 with exact archived pre-place Checksum 0x77742e76. Use --dual-build --wsl --full-pnr for unattended 70-min 2x full-chip P&R."
+  },
+  "source_inputs": {
+    "rtl/hcpu_codex_alu.v": {
+      "sha256": "3c4f0231462b19e436791ec65b6b9ef4caa70990af3d9b14551fe81058c8fc7c",
+      "size": 15180
+    },
+    "rtl/hcpu_compositor.v": {
+      "sha256": "5a96f6a5ee039e44f00d7bf84889b1cd1961ae4263ad7cc80c24de2e582d1eb5",
+      "size": 8532
+    },
+    "rtl/hcpu_controller.v": {
+      "sha256": "a03fef87d6afdebe2a57b17193cd5026f2a9ea21a5c1da43cfa4c6a84196a3c8",
+      "size": 5824
+    },
+    "rtl/hcpu_dashboard.v": {
+      "sha256": "5c50246d0b134bc56f86ede302c08627382e61922ee29e933bf1e1ea07133264",
+      "size": 9713
+    },
+    "rtl/hcpu_dataram.v": {
+      "sha256": "8731b42a61bbf304078027dd874ffdfabec25bf6d199d53c2a6291c0ce44edfc",
+      "size": 2661
+    },
+    "rtl/hcpu_decode.v": {
+      "sha256": "10a30632b4e4b73319ddcada30a9131ecb6ab60d7796d291ef77afe581c67dac",
+      "size": 19770
+    },
+    "rtl/hcpu_execute.v": {
+      "sha256": "6f6dc836b69c750728b66f9aca5ac0c5825de3319eb1afa8e7a6283acbb2e144",
+      "size": 29263
+    },
+    "rtl/hcpu_fetch.v": {
+      "sha256": "c4cc8c473e9a77f6be543545c8c4ec83b711214f7a7c40567e74e77a513e1deb",
+      "size": 5751
+    },
+    "rtl/hcpu_font_rom.v": {
+      "sha256": "54a27a475291acb44ef4a1c7e7539e4ce21ba2f7e139d9cf90f717d7fc8091d1",
+      "size": 2830
+    },
+    "rtl/hcpu_forward.v": {
+      "sha256": "e41ecf983b711511ef7660f6b5e57cd5f2947ce8947120e88c817a540b846155",
+      "size": 5410
+    },
+    "rtl/hcpu_guard.v": {
+      "sha256": "f4b6daa49bdc477259cf51c50fbb92fb34ce6cbecebf072630e771c15b0ce522",
+      "size": 7719
+    },
+    "rtl/hcpu_hisab.v": {
+      "sha256": "f82a562c47623e6ac02d6c0b7661978827b858d96c823deb62f49337cb1bc1b9",
+      "size": 6562
+    },
+    "rtl/hcpu_layout_rom.v": {
+      "sha256": "fcd6c05fdaa8244290a6c027c52eb991c1e9aae4ee07403b5dbeb6be1314ace9",
+      "size": 2868
+    },
+    "rtl/hcpu_memory.v": {
+      "sha256": "21d12d04fa20baf75985e278a6f617b5182f22ae316bee78929a2e526a1fa018",
+      "size": 7964
+    },
+    "rtl/hcpu_mmio.v": {
+      "sha256": "7a160118c87cb088930d37a79362e3cdb6ecf01726e95f441589a63eee46318b",
+      "size": 18403
+    },
+    "rtl/hcpu_mul.v": {
+      "sha256": "de86e5c730e966ea702e60ec4aed2295781e3d3b04872ba6c457359887e010c2",
+      "size": 2330
+    },
+    "rtl/hcpu_page_key.v": {
+      "sha256": "5c8ff604586541e2c96ced45916c4b9e2e0aad992cf8c855c7e728637d2cf0ed",
+      "size": 4859
+    },
+    "rtl/hcpu_regfile.v": {
+      "sha256": "68b70d3952a6041a397a71d075bea3a1011b41207b00cb049828916f548352eb",
+      "size": 7133
+    },
+    "rtl/hcpu_rom.v": {
+      "sha256": "91e2fb697eb6a711fd243785e6eff3466b57de16184d6c3f0efe614a28d9fcc6",
+      "size": 13727
+    },
+    "rtl/hcpu_sdio.v": {
+      "sha256": "2d51149fa4ae369bd258f658f1f2035b6eb0ae0067bb2087eec69afa6557f851",
+      "size": 38864
+    },
+    "rtl/hcpu_telemetry.v": {
+      "sha256": "cb2b1dbde8a3bd2537897d1f6f64d2c01327f54048c81c34f807b68846d4fc9d",
+      "size": 5863
+    },
+    "rtl/hcpu_text_ram.v": {
+      "sha256": "503f73e61572e44296ff3b48b3d4b6a8f6d9255a4ccfa95e40fc570cde22100c",
+      "size": 4273
+    },
+    "rtl/hcpu_text_render.v": {
+      "sha256": "149c4dca1b99dc3f87f8fc714f2fa30142a2e632646a623b43db7b5f3f0ec213",
+      "size": 5637
+    },
+    "rtl/hcpu_timer.v": {
+      "sha256": "4847d722d2ca14670b0be614d2f22da46ae2b05ea12edcbbfb0f01395a80283b",
+      "size": 1805
+    },
+    "rtl/hcpu_top.v": {
+      "sha256": "ebfaf3e8dd30366daa63277b68148318b39665caa13ac47cad0cab0b001fcad5",
+      "size": 39312
+    },
+    "rtl/hcpu_trap.v": {
+      "sha256": "c8087007c83feaec1b417156fbbd6d16378e83216582891c43561c21cf2ef7bc",
+      "size": 12006
+    },
+    "rtl/hcpu_uart_rx.v": {
+      "sha256": "3dbb9f127825ef6afe83f016b84b81360d02f85dcb8d7c16c7ca6ce596a728ad",
+      "size": 4541
+    },
+    "rtl/hcpu_uart_tx.v": {
+      "sha256": "89dae1c3dbf1ea2a41fec5206a6654d3411d7757520af07d58ad1e6fca39b519",
+      "size": 3276
+    },
+    "rtl/hcpu_video_timing.v": {
+      "sha256": "e4b745b9aeb3ab54b7df37e7eab96bb9a61bd6d722989196a61414802429a27a",
+      "size": 4743
+    },
+    "rtl/hcpu_writeback.v": {
+      "sha256": "e4bd775b66ed577269c48ad2cdee5747bb13bc4d9e339d71816eb101951844fc",
+      "size": 2085
+    },
+    "rtl/hcpu_pkg.vh": {
+      "sha256": "7422d98c4e014073f3c950177cc398846766099af6f6b4ceae1a04734602b2fc",
+      "size": 21477
+    },
+    "rtl/fpga/gowin/hcpu_gowin_top.v": {
+      "sha256": "4d3a688ba49cc174dddc54b9f4b6f3600b8e404490b7d3778b63fce067f027ec",
+      "size": 36379
+    },
+    "rtl/fpga/gowin/hcpu_gowin.cst": {
+      "sha256": "eaa86f79a1fc2e41ace6f65c0e4b70a82b5415514e0893f5a84534e90776623c",
+      "size": 4788
+    },
+    "rtl/fpga/gowin/Makefile": {
+      "sha256": "282ed72d9018fc57f189c782b002a1a87922fa1734cf53bf802f5baad3691979",
+      "size": 20003
+    },
+    "rtl/programs/loader.hasm": {
+      "sha256": "7d11249ab60668784cf30b184a21459c377261adb09be95dd2e8d9e4c440171c",
+      "size": 3161
+    },
+    "rtl/scripts/asm2hex.py": {
+      "sha256": "e9f0d61b2d3b294918b8d50427b8814e2aead17519b9f08af11008e99e45db13",
+      "size": 2585
+    },
+    "evidence/ret/after/build_fpga.sh": {
+      "sha256": "236ae4ca231587ba80c0573255bcd466aa2477b08228c4e9f9810a8da814ff2b",
+      "size": 1761
+    },
+    "evidence/ret/after/ret_fix.patch": {
+      "sha256": "a9be3b50c49dd6de777d2f43bb3f1727e91be734a6eaea36c401499e678ee913",
+      "size": 9811
+    },
+    "evidence/ret/after/fpga_build/program.hex": {
+      "sha256": "8d584f30694a2ae85a1fc485d7493efbbd4df17c7f56d1902f5c9df13b4baaf1",
+      "size": 1416
+    },
+    "evidence/ret/after/fpga_build/timing.log": {
+      "sha256": "641f91065a72e5434ae1600a18d02493d33e048659f65e1aaf929cf2d0b0ed17",
+      "size": 96363
+    },
+    "evidence/ret/after/fpga_build/timing.json": {
+      "sha256": "44a31863e0dfe5e00421201f05a9f185f56acd771cb2a5f333075e255734fff7",
+      "size": 108214
+    },
+    "evidence/ret/after/fpga_build/pack.log": {
+      "sha256": "ea28593932ee58b36f9de9f50a5f2b7174c375b79f397bd24e6fcadc380c22d6",
+      "size": 656
+    }
+  }
+}

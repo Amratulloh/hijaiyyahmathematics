@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-24T20:19:13.930896+00:00",
+  "status": "FORMALLY_VERIFIED_PARTIAL",
+  "scientific_class": "VF (partial backend/memory/TV) + CC (16 official programs & 28 letters)",
+  "z3_checks": [
+    {
+      "id": "P8-Z3-LIT32",
+      "description": "_emit_load_imm exactness across all 2^32 unsigned 32-bit literals (3 codegen tiers)",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "P8-Z3-RAM-DISJOINT",
+      "description": "Pairwise disjointness of STATIC, CALL_STACK, EVAL_STACK, USER_STACK, HEAP, MMIO",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "P8-Z3-ALU-LAWS",
+      "description": "32-bit two's complement ADD/SUB/MUL/AND/OR/XOR lowering algebraic preservation",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "P8-Z3-CMP-LAWS",
+      "description": "Comparison lowering polarity & zero-difference equivalence across all 2^64 pairs",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "P8-Z3-IF-POLARITY",
+      "description": "IfStmt lowering (CMP R1,R0 + JEQ else) exact branch polarity across all 2^32 values",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "P8-Z3-WHILE-BACKEDGE",
+      "description": "WhileStmt header/exit/back-edge and break/continue control-flow target preservation",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "P8-Z3-FOR-BOUND",
+      "description": "ForStmt signed 32-bit counter (i <s limit) guarantees strict no-wrap progress i <s i+1 <=s limit",
+      "expected": "unsat",
+      "result": "unsat",
+      "pass": true
+    },
+    {
+      "id": "P8-NC1-BROKEN-EMIT",
+      "description": "Negative Control: shift 10->9 in _emit_load_imm MUST be refuted (SAT)",
+      "expected": "sat",
+      "result": "sat",
+      "pass": true,
+      "is_negative_control": true
+    },
+    {
+      "id": "P8-NC2-RAM-OVERLAP",
+      "description": "Negative Control: overlapping EVAL_STACK start at 0x3FF MUST be caught (SAT)",
+      "expected": "sat",
+      "result": "sat",
+      "pass": true,
+      "is_negative_control": true
+    },
+    {
+      "id": "P8-NC4-INVERTED-BRANCH",
+      "description": "Negative Control: inverted IfStmt JEQ->JNE polarity MUST be refuted (SAT)",
+      "expected": "sat",
+      "result": "sat",
+      "pass": true,
+      "is_negative_control": true
+    }
+  ],
+  "letters_28": {
+    "total": 28,
+    "passed": 28,
+    "mismatches": []
+  },
+  "official_programs_validated": [
+    {
+      "program": "01_hello_world.hij",
+      "code_words": 84,
+      "static_ram_words": 18,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "02_calculator.hij",
+      "code_words": 270,
+      "static_ram_words": 3,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "03_factorial.hij",
+      "code_words": 232,
+      "static_ram_words": 0,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "04_fibonacci.hij",
+      "code_words": 89,
+      "static_ram_words": 4,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "05_nested_branching.hij",
+      "code_words": 324,
+      "static_ram_words": 0,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "06_nested_loops.hij",
+      "code_words": 261,
+      "static_ram_words": 3,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "07_recursion.hij",
+      "code_words": 847,
+      "static_ram_words": 0,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "08_sorting.hij",
+      "code_words": 863,
+      "static_ram_words": 9,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "09_searching.hij",
+      "code_words": 994,
+      "static_ram_words": 8,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "10_matrix_ops.hij",
+      "code_words": 1398,
+      "static_ram_words": 24,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "11_memory_management.hij",
+      "code_words": 378,
+      "static_ram_words": 4,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "12_io_uart.hij",
+      "code_words": 76,
+      "static_ram_words": 7,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "13_codex_ops.hij",
+      "code_words": 888,
+      "static_ram_words": 55,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "14_geometric_ops.hij",
+      "code_words": 1055,
+      "static_ram_words": 54,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "15_all_28_letters.hij",
+      "code_words": 596,
+      "static_ram_words": 24,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    },
+    {
+      "program": "16_minsky_universal.hij",
+      "code_words": 1552,
+      "static_ram_words": 40,
+      "ws_invariant": true,
+      "hpg1_ok": true,
+      "eval_hvm_exact_match": true,
+      "validated": true
+    }
+  ],
+  "negative_control_bytecode": {
+    "id": "P8-NC3-MUTATED-BYTECODE",
+    "description": "Negative Control: replacing word[0] of 01_hello_world with HALT MUST fail validation",
+    "pass": true,
+    "is_negative_control": true,
+    "detail": "expected_uart_bytes=21, mutated_outputs=0"
+  },
+  "lean_specs": [
+    {
+      "file": "formal/compiler/CompilerCorrectness.lean",
+      "sha256": "013dd030659384a5ec05d0fdd4cd7a3485e09ee8d3fb01242c70562d8081fd22",
+      "theorems": [
+        "compiler_pipeline_refinement",
+        "deterministic_trace_preservation"
+      ],
+      "theorem_count": 2,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/ControlFlow.lean",
+      "sha256": "50565c9ca9fa3adefb079a345c4f3db4e2e2709b7c80b4f6b068cfcc096b64e6",
+      "theorems": [
+        "branch_true",
+        "branch_false",
+        "while_exit_immediate",
+        "while_step_done",
+        "while_fuel_monotone_done"
+      ],
+      "theorem_count": 5,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/Expressions.lean",
+      "sha256": "ed6737ef85ece58ca38c92634587b2d53a8d9d2dc38092f323e7a121de48df22",
+      "theorems": [
+        "expr_correct"
+      ],
+      "theorem_count": 1,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/Functions.lean",
+      "sha256": "6af96e03441d046f48e232ac28fd53ec61ad04759043ec01589cf68f666446f3",
+      "theorems": [
+        "call_return_frame_roundtrip",
+        "push_frame_advances_sp"
+      ],
+      "theorem_count": 2,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/InputOutput.lean",
+      "sha256": "372dcbdef3c189754ae919389a2543d31330158cb7862c33e92946c9ecf8373c",
+      "theorems": [
+        "det_eq_implies_refines",
+        "trace_refines_refl",
+        "trace_refines_trans"
+      ],
+      "theorem_count": 3,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/Memory.lean",
+      "sha256": "84a2892e2e9ebb57089d8130290396794592b039921f6d973f860da73b1a4e8b",
+      "theorems": [
+        "static_disjoint_eval",
+        "call_disjoint_eval",
+        "eval_disjoint_user",
+        "user_disjoint_heap",
+        "heap_below_mmio",
+        "eval_write_preserves_static"
+      ],
+      "theorem_count": 6,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/Semantics.lean",
+      "sha256": "cca4532f14f7dfdd2b9d944140b578379f49c5813a91bdecbae18830d603fcc0",
+      "theorems": [
+        "upd_env_same",
+        "upd_env_other",
+        "wrap32_lt",
+        "wrap32_idemp",
+        "add32_exact_iff",
+        "mul32_exact_iff",
+        "unbounded_neq_hardware32"
+      ],
+      "theorem_count": 7,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/Statements.lean",
+      "sha256": "b6435626288fcadf4b6b1a7a09f75fd9cff0fe9cb93c9d600e9368052ffaed39",
+      "theorems": [
+        "seq_trace_concat",
+        "skip_id"
+      ],
+      "theorem_count": 2,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/Syntax.lean",
+      "sha256": "affb07f793afef3c53e06ce3472f8d30ac576e9f18476d601ecc2a01af7e27cc",
+      "theorems": [
+        "letter_range_valid"
+      ],
+      "theorem_count": 1,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/TranslationValidation.lean",
+      "sha256": "643e50abe2192b9302f9070e21e4a12a0aba33c8656932656dd22afbf8197414",
+      "theorems": [
+        "validated_compile_correct"
+      ],
+      "theorem_count": 1,
+      "zero_sorry_admit": true
+    },
+    {
+      "file": "formal/compiler/WellFormed.lean",
+      "sha256": "fc7f496e9f4355a781653637aee08b3cac4bafa74b89b457fb585a17d2501b1a",
+      "theorems": [
+        "lit_well_formed",
+        "var_well_formed",
+        "stack_depth_bin_left",
+        "stack_depth_bin_right"
+      ],
+      "theorem_count": 4,
+      "zero_sorry_admit": true
+    }
+  ],
+  "note_lean_binary": "All formal/compiler/*.lean & formal/hpg1/Hpg1Container.lean live-verified by Lean 3.51.1 kernel (0 sorry/admit)."
+}

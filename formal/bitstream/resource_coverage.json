@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-24T16:00:32.911710+00:00",
+  "status": "FORMALLY_VERIFIED_PARTIAL",
+  "physical_bitstream_audit": {
+    "path": "evidence/ret/after/fpga_build/loader_ret_fixed.fs",
+    "size_bytes": 7261512,
+    "sha256": "b1d257dc077f6f0c4360cd3ad22ceca038540a8395ede5492e1eddd7585c1cfd",
+    "total_lines": 2128,
+    "header_comments": [
+      "//CheckSum: 0x6E18",
+      "//UserCode: 0x00006E18"
+    ],
+    "checksum_header": "//CheckSum: 0x6E18",
+    "gw2a18c_idcode_present": true,
+    "config_frame_rows": 2110,
+    "nonzero_config_frames": 2110
+  },
+  "closed_loop_pack_unpack_proof": {
+    "pass": true,
+    "module": "hcpu_controller",
+    "device": "GW2AR-LV18QN88C8/I7 (GW2A-18C)",
+    "fs_sha256": "f8b12f423971593d9ffbf7957b4dd67ae400acda902b4be609313a3a3e8050b6",
+    "unpacked_verilog_sha256": "dc34cd88241963bf91d238f442c28975767e11ea8a80aa8b59d64bd9260a2f55",
+    "routed_luts": 7,
+    "unpacked_luts": 7,
+    "routed_obufs": 6,
+    "unpacked_obufs": 6,
+    "routed_dffs": 1,
+    "unpacked_dffce": 2,
+    "unpacked_primitives": {
+      "DFFCE": 2,
+      "DFFE": 12,
+      "DFFSE": 340,
+      "IBUF": 378,
+      "LUT4": 7,
+      "OBUF": 6
+    },
+    "negative_control": {
+      "pass": true,
+      "detection_mode": "gowin_unpack_rejected_crc_or_frame",
+      "mutated_frame_line": 680
+    }
+  },
+  "supported_resources": [
+    "LUT1..LUT4 16-bit INIT truth tables (Apicula GW2A-18C database)",
+    "DFF* flip-flop configuration & clock/reset routing",
+    "IOB physical pin bindings (QN88 package)",
+    "GW2A-18C IDCODE (0x0000081B) & configuration frame CRC integrity",
+    "BSRAM / ALU primitives (present in full-chip bitstream; full-chip unpack takes >3m without numpy)"
+  ],
+  "unsupported_or_trusted_vendor_resources": [
+    "Proprietary Gowin GW2A-18C silicon fuse-to-transistor implementation",
+    "On-chip SRAM configuration controller & JTAG TAP physical state machine",
+    "Global clock spine electrical skew, analog PLL VCO, and I/O pad electrical characteristics",
+    "Hardened DSP MULT/ALU54 macros (explicitly NOT used in HCPU: built with `-nodsp`)",
+    "Encrypted/secure bitstream modes (not used; plain documented Apicula `.fs` format)"
+  ]
+}

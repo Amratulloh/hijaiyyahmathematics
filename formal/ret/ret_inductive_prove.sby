@@ -1,0 +1,19 @@
+[options]
+mode prove
+depth 8
+expect pass
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -formal -I. hcpu_ret_inductive.sv hcpu_decode.v hcpu_execute.v hcpu_controller.v hcpu_mul.v
+prep -top hcpu_ret_inductive
+
+[files]
+evidence/ret/after/sby_stage/hcpu_ret_inductive.sv
+evidence/ret/after/sby_stage/hcpu_pkg.vh
+evidence/ret/after/sby_stage/hcpu_decode.v
+evidence/ret/after/sby_stage/hcpu_execute.v
+evidence/ret/after/sby_stage/hcpu_controller.v
+evidence/ret/after/sby_stage/hcpu_mul.v
